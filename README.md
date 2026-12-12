@@ -4,8 +4,12 @@
 
 | 职业 | 开荒打法 | 在线阅读 |
 | --- | --- | --- |
-| 女巫 · 巫妖 | 瘟疫传播、精华吸取与黑暗塑像 | [巫妖攻略](https://arvincheng2019.github.io/htmlinfo/lich.html) |
-| 决斗者 · 武器大师 | 双手剑充能挥砍、旋风斩与裂界斩 | [武器大师攻略](https://arvincheng2019.github.io/htmlinfo/master-at-arms.html) |
+| 决斗者 · 武器大师 | 充能挥砍 × 裂界斩 | [武器大师攻略](https://arvincheng2019.github.io/htmlinfo/master-at-arms.html) |
+| 女巫 · 巫妖 | 精华吸取 × 瘟疫 | [巫妖攻略](https://arvincheng2019.github.io/htmlinfo/lich.html) |
+| 女巫 · 狱火师 | 魔侍神射手 × 魔侍焚焰使 | [狱火师攻略](https://arvincheng2019.github.io/htmlinfo/infernalist.html) |
+| 女巫 · 血法师 | 赤炼魔光 × 尖刺风暴 | [血法师攻略](https://arvincheng2019.github.io/htmlinfo/blood-mage.html) |
+| 战士 · 奇塔弗匠师 | 盾墙 × 重盾冲锋 | [奇塔弗匠师攻略](https://arvincheng2019.github.io/htmlinfo/smith-of-kitava.html) |
+| 战士 · 泰坦 | 大地震击 × 尖刺战吼 | [泰坦攻略](https://arvincheng2019.github.io/htmlinfo/titan.html) |
 
 从首页选择「离线下载」即可保存任意一份攻略。也可以在仓库中打开对应的 HTML 文件，选择 Download raw file，再用浏览器打开。
 
