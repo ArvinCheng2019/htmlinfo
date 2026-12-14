@@ -94,13 +94,19 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
     #guardLinks .chip + .chip::before { display: none }
     #skills .quick { font-size: 14px }
 }
+/* 保留原路线和进度，另给从新角色出发的亡灵球手册独立入口。 */
+.hero .orb-route{display:inline-block;margin:7px 0 7px 13px;padding:7px 12px;vertical-align:middle;border:1px solid #527981;border-radius:7px;background:#182d38;color:#a2e8e6;font:600 14px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:0;text-decoration:none}
+.hero .orb-route:hover,.hero .orb-route:focus-visible{border-color:#9cebe6;background:#24414f}
+@media(max-width:780px){.hero .orb-route{display:table;margin:14px 0 0;font-size:13px}.hero .sub:has(.orb-route)+p{margin-top:19px}}
 </style></head>
 <body id="top">
 <header><div class="hero wrap">
 <div class="art"></div>
 <div class="kicker"><span class="diamond"></span><a style="color:inherit" id="home" href="https://arvincheng2019.github.io/htmlinfo/">‹ 攻略首页</a>　 /　国服 1.0　 /　2026.12.14</div>
 <h1>女巫<span> · </span>狱火师</h1>
-<div class="sub">魔侍神射手 <em>×</em> 魔侍焚焰使</div>
+<div class="sub">魔侍神射手 <em>×</em> 魔侍焚焰使
+  <a class="orb-route" href="./one-click-minions.html">狱火师 · 一键亡灵球　从 1 级开始 →</a>
+</div>
 <p>国服名称是「驱炎使」。清怪时放烈焰之墙，让狂灵和骷髅推进。首领站定后，瓦斯之箭铺云，烈火牺牲引爆。</p>
 <div class="actions"><a class="cta" href="#level">按等级开荒　↓</a><a href="#skills">技能与辅助　↓</a><a href="#cn">瓦尔军卫实机图　↓</a><a href="#tree">查天赋　↓</a></div>
 </div></header>
