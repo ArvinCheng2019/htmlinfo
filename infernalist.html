@@ -98,28 +98,228 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 .hero .orb-route{display:inline-block;margin:7px 0 7px 13px;padding:7px 12px;vertical-align:middle;border:1px solid #527981;border-radius:7px;background:#182d38;color:#a2e8e6;font:600 14px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:0;text-decoration:none}
 .hero .orb-route:hover,.hero .orb-route:focus-visible{border-color:#9cebe6;background:#24414f}
 @media(max-width:780px){.hero .orb-route{display:table;margin:14px 0 0;font-size:13px}.hero .sub:has(.orb-route)+p{margin-top:19px}}
+/* 个人路线沿用原攻略的等级选择、色板和离线图标。 */
+.hero .progress-link { color:var(--mint) }
+#level .levels { gap:12px }
+#levelUp { color:var(--mint);border-color:#44726b }
+.plan-bar { display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 }
+.plan-bar button { font-size:14px;padding:6px 12px;background:#171a24 }
+.plan-bar button[aria-pressed=true] { color:#ffdfbb;background:#422d27;border-color:#ac7858 }
+.plan-bar small { margin-left:auto }
+.plan-guide { display:grid;grid-template-columns:1.2fr 1fr 1fr;background:#10131d;border:1px solid var(--line);border-radius:9px }
+.plan-guide > div { padding:18px 20px;min-width:0 }
+.plan-guide > div + div { border-left:1px solid var(--line) }
+.plan-guide small,.plan-title small { font-size:13px;letter-spacing:.08em;color:var(--gold) }
+.plan-guide b { display:block;font-size:18px;line-height:1.5;margin:6px 0;color:#fff1da }
+.plan-guide > div:first-child { background:linear-gradient(115deg,#342827,transparent);border-radius:9px }
+.plan-guide p,.plan-block p,.plan-list { font-size:15px }
+.plan-guide p { color:#d0cfdc;margin:0 }
+.plan-guide a,.plan-block a,#classicPlan a { color:var(--mint) }
+.plan-guide a:hover,.plan-block a:hover { text-decoration:underline }
+#classicPlan { margin:14px 0 }
+.plan-title { display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 16px;margin:34px 0 13px }
+.plan-title h3 { margin:0;font:700 clamp(21px,2.5vw,26px)/1.5 var(--serif) }
+.plan-title a { margin-left:auto;font-size:14px }
+.plan-split { display:grid;grid-template-columns:1.12fr 1fr;gap:16px }
+.plan-split > * { min-width:0 }
+.plan-block .panel { padding:20px }
+.plan-block h4 { margin-top:17px }
+.plan-block h4:first-child { margin-top:0 }
+.plan-list label { padding:10px 0;display:flex;align-items:flex-start;gap:7px;cursor:pointer;border-top:1px solid var(--line) }
+.plan-list label:first-child { border-top:0 }
+.plan-list label:has(:checked) b { color:var(--mint) }
+.plan-list label:has(:checked) small { color:#a6b6b6 }
+.plan-list small { display:block;margin-top:3px }
+.plan-list img { width:33px;height:33px;object-fit:contain;margin:0 4px }
+.plan-checks { color:var(--mint);font-size:14px;font-weight:500;white-space:nowrap }
+.plan-banner { border-left:3px solid var(--gold);background:#241f24;padding:12px 16px;border-radius:0 6px 6px 0 }
+.loadout { margin:0 }
+.loadout > div { display:grid;grid-template-columns:58px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line) }
+.loadout > div:last-child { border:0 }
+.loadout dt { color:var(--gold);font-size:14px }
+.loadout dd { margin:0;font-size:15px;line-height:1.7 }
+.loadout dd small { display:block }
+.loadout .worn { color:var(--mint) }
+@media(max-width:850px){
+    .plan-split,.plan-guide { grid-template-columns:minmax(0,1fr) }
+    .plan-guide > div { padding:12px 15px }
+    .plan-guide > div + div { border-left:0;border-top:1px solid var(--line) }
+    .plan-bar small,.plan-title a { margin-left:0 }
+    .plan-block .panel { padding:14px }
+    .plan-bar button { font-size:13px;padding:6px 9px }
+    .loadout > div { grid-template-columns:44px minmax(0,1fr);gap:8px }
+    .plan-title { margin-top:24px }
+}
+@media(max-width:410px){
+    .plan-list img { display:none }
+    #level .levels { gap:8px }
+}
+#planTodo { font-size:14px }
+#planTodo[hidden] { display:none }
 </style></head>
 <body id="top">
 <header><div class="hero wrap">
 <div class="art"></div>
-<div class="kicker"><span class="diamond"></span><a style="color:inherit" id="home" href="https://arvincheng2019.github.io/htmlinfo/">‹ 攻略首页</a>　 /　国服 1.0　 /　2026.12.14</div>
+<div class="kicker"><span class="diamond"></span><a style="color:inherit" id="home" href="https://arvincheng2019.github.io/htmlinfo/">‹ 攻略首页</a>　 /　国服 1.0　 /　2026.12.15</div>
 <h1>女巫<span> · </span>狱火师</h1>
 <div class="sub">魔侍神射手 <em>×</em> 魔侍焚焰使
-  <a class="orb-route" href="./one-click-minions.html">狱火师 · 一键亡灵球　从 1 级开始 →</a>
+  <a class="orb-route" href="./one-click-minions.html">一键亡灵球 · 完整启动配置 →</a>
 </div>
-<p>国服名称是「驱炎使」。清怪时放烈焰之墙，让狂灵和骷髅推进。首领站定后，瓦斯之箭铺云，烈火牺牲引爆。</p>
-<div class="actions"><a class="cta" href="#level">按等级开荒　↓</a><a href="#skills">技能与辅助　↓</a><a href="#cn">瓦尔军卫实机图　↓</a><a href="#tree">查天赋　↓</a></div>
+<p>国服驱炎使　·　58 级双魔侍与瓦尔军卫<br>末日 套靴已换。60 级换双药，64 级复查装备，65 级起试跑一键亡灵球。</p>
+<div class="actions"><a class="cta" href="#level">我的下一步　↓</a><a href="#myGems">技能石顺序　↓</a><a href="#myGear">身上装备　↓</a><a class="progress-link" href="#mySwitch">何时转型　↓</a></div>
 </div></header>
-<nav><div class="wrap"><a href="#level">升级</a><a href="#fight">清怪与首领</a><a href="#skills">宝石</a><a href="#tree">天赋树</a><a href="#asc">升华</a><a href="#cn">军卫与国服样本</a><a href="#gear">装备与交易</a><a href="#quest">六章奖励</a><a href="#help">排错</a><a href="#refs">资料</a></div></nav>
+<nav><div class="wrap"><a href="#level">升级</a><a href="#myGems">升石顺序</a><a href="#myGear">实装</a><a href="#mySwitch">转亡灵球</a><a href="#fight">清怪与首领</a><a href="#skills">宝石</a><a href="#tree">天赋树</a><a href="#asc">升华</a><a href="#cn">军卫与国服样本</a><a href="#gear">装备与交易</a><a href="#quest">六章奖励</a><a href="#help">排错</a><a href="#refs">资料</a></div></nav>
 <main class="wrap">
 <section id="level"><h2><i>01</i>现在该做什么</h2>
-<p class="lead">Infernalist　·　简中数据库译名「驱炎使」　·　输入等级看技能、装备和天赋。任务点可以按实际进度修改。图中天赋按主力武器组排列。</p>
+<p class="lead">在游戏里升级后点「升一级」，查看本级和下一级的安排。想提前看后面的路线，点下方等级，再点「58 · 实装」可回到分享时的进度。</p>
 <div class="panel level">
-<div class="levels"><label>角色等级 <input type="number" min="1" max="100" inputmode="numeric" value="1" id="lv"></label><input aria-label="选择角色等级" type="range" id="rng" min="1" max="100" value="1">
+<div class="levels"><label>角色等级 <input type="number" min="1" max="100" inputmode="numeric" value="58" id="lv"></label><button id="levelUp" type="button">升一级 ＋</button><input aria-label="选择角色等级" type="range" id="rng" min="1" max="100" value="58">
 <label>实领任务点 <input id="bonus" type="number" min="0" max="40" inputmode="numeric" value="0"></label><button id="auto">按进度估算</button></div>
+<div class="plan-bar" id="milestones" aria-label="查看等级计划">
+    <button type="button" data-at="58">58 · 实装</button>
+    <button type="button" data-at="60">60 · 双药</button>
+    <button type="button" data-at="64">64 · 复查装备</button>
+    <button type="button" data-at="65">65 · 试转</button>
+    <button type="button" data-at="75">75 · 进阶</button>
+    <small>等级与勾选保存在本机</small>
+</div>
+<div class="plan-guide" aria-live="polite" aria-atomic="true">
+    <div><small id="nowLabel"></small><b id="nowAction"></b><p id="nowHint"></p></div>
+    <div><small id="nextLabel"></small><b id="nextAction"></b><p id="nextHint"></p></div>
+    <div><small>技能石　/　纯智慧</small><b id="tierNow"></b><p id="tierNext"></p></div>
+</div>
+<div class="budget" id="planTodo"><div><b>待办　</b><span id="todoText"></span></div><a id="todoLink" href="#myGems">查看并勾选 ↓</a></div>
+<details id="classicPlan"><summary>通用开荒路线 · 选择其他阶段会同步更改角色等级</summary>
 <div class="row tabs" id="stages"></div>
 <div id="stage"></div>
+</details>
 <div class="note" id="lvlNote"></div><div class="budget" id="budget"></div>
+<div class="note" id="nextPassive"></div>
+</div>
+<div class="plan-block">
+    <div class="plan-title" id="myGems">
+        <small>01 A　/　双魔侍</small><h3>最少先升这三颗</h3>
+        <span id="coreCount" class="plan-checks"></span><a href="#skills">查看技能插法 ↓</a>
+    </div>
+    <div class="plan-split">
+        <article>
+            <h4>按顺序用未切割的技能宝石</h4>
+            <p>58 级起步，省石方案用 <b>1 颗 12 级、2 颗 13 级</b>。已有更高等级的就直接升到目标，不必逐级消耗。勾选表示已达到最低建议。</p>
+            <div class="plan-list" id="coreTasks">
+                <label><input type="checkbox" data-plan="frost"><span><b>① 寒霜爆　11 → 至少 12，最好 13</b>
+                    <small>11 级只能给 ≤56 级怪上曝露。12 级覆盖到 61 级怪，13 级到 66。手里只有一颗高等级石，先保证当前地图能减抗。</small></span></label>
+                <label><input type="checkbox" data-plan="arsonist"><span><b>② 魔侍焚焰使　12 → 至少 13，优先 14</b>
+                    <small>寒霜爆够用后，第一颗 14 级给它，主打首领的烈火牺牲。基础保留从 42 降至 40。按宝石本身升级，装备的 +5 另算。</small></span></label>
+                <label><input type="checkbox" data-plan="sniper"><span><b>③ 魔侍神射手　12 → 至少 13，目标 14</b>
+                    <small>第二颗 14 级给它，兼顾清怪和瓦斯之箭。每只基础保留从 33 降到 31。升完重新看技能栏实际保留。</small></span></label>
+            </div>
+            <div class="plan-banner"><b>有多余的石头再补</b>
+                <p>两只主力都到 14 后，给绑定瓦尔军卫的灵体宝石从 12 升到 14。留一颗新的束缚灵体给转型，不要覆盖军卫。</p>
+                <p>14 级<b>精魂宝石</b>优先留给替代牺牲，先放仓库。再有一颗才考虑愤怒狂灵 11 → 14。</p>
+            </div>
+        </article>
+        <article>
+            <h4>先止住耗蓝，再决定要不要升级</h4>
+            <p>分享时恶魔术士只装了 <b>13 级元素要害</b>。如果现在仍然缺蓝，打开技能面板，取下术士里的诅咒，放回独立技能栏，打首领再手动施放。</p>
+            <p>把寒霜爆的辅助先取下，再把<b>寒霜爆技能石</b>单独放入术士。按 13 级、无其他修正估算，术士每次施放元素要害约 59 蓝，寒霜爆约 24 蓝。仍缺蓝就先手放两种减抗，清怪时自己放烈焰之墙。</p>
+            <p>若有空辅助孔且剩余精魂 ≥10，可给已开启的愤怒狂灵装<b>清晰 I</b>，魔力再生率提高 30%。别为此少开一只主力。<a href="#toolBox">算剩余精魂 ↓</a></p>
+            <h4>这些暂时不用追满</h4>
+            <p><b>元素要害 13</b> 可打到 66 级怪。打 67–72 级怪前，两颗减抗都补到有效 14 级。先看怪物等级，再看技能面板。</p>
+            <p><b>烈焰之墙 12、爆灵术 10</b> 先留着。苦痛奉献 8 → 12 的基础蓝耗从 51 涨到 68，蓝稳了再升。升华给的猎犬和术士目前 14 级，权杖给的武士 5 级，都不用吃石头。</p>
+        </article>
+    </div>
+    <div class="plan-title" id="myGear">
+        <small>01 B　/　58 级装备记录</small><h3>鞋已换好，下一次先换药</h3>
+        <a href="#gear">通用市集筛选 ↓</a>
+    </div>
+    <p class="lead">按 12 月 15 日的 WeGame 分享记录，只把后来确认的鞋改为实装。<b>换鞋前</b>生命 1199、能量护盾 1481、魔力 814、精魂 187，力量 49、敏捷 50、智慧 154，火／冰／电抗均显示 75%，混沌抗性 12%。换鞋后的总面板尚未复核。</p>
+    <div class="plan-split">
+        <article>
+            <h4>身上这套　·　召唤技能合计 +5</h4>
+            <dl class="loadout">
+                <div><dt>鞋子</dt><dd><b class="worn">末日 套靴　·　已换上</b>
+                    <small>30% 移速、96 护盾、+103 生命。比宿敌 套靴多 46 基础护盾，少了旧鞋的 10% 火抗和 28 魔力。</small></dd></div>
+                <div><dt>主手</dt><dd><b>颅祭 之曲</b>　罪孽权杖
+                    <small>127 精魂、召唤 +2、友军伤害提高 40%、+7 力、+6 智。保留，试转时可放副手。</small></dd></div>
+                <div><dt>副手</dt><dd><b>苍空 真实之卫</b>　涡旋法器
+                    <small>109 护盾、19 智、20% 火抗、30% 电抗。转型拿法杖时记得补回这些缺口。</small></dd></div>
+                <div><dt>头盔</dt><dd><b>冲锋 救赎者</b>　召唤 +2
+                    <small>79 生命、17% 冰抗、43% 电抗。留够 36 敏捷。</small></dd></div>
+                <div><dt>胸甲</dt><dd><b>种裔 守卫者</b>　192 护盾
+                    <small>19 生命、21 智、30% 火抗、18% 电抗。64 级若经常被秒，先看这个部位。</small></dd></div>
+                <div><dt>手套</dt><dd><b>颅祭 魂掌</b>　86 护盾
+                    <small>57 生命、18 智、10% 冰抗、19% 火抗。击杀回蓝别算进首领战续航。</small></dd></div>
+                <div><dt>项链</dt><dd><b>术痕 颈饰</b>　召唤 +1
+                    <small>26 生命、10 力、27 敏、34% 火抗。摘下容易断敏捷，先留。</small></dd></div>
+                <div><dt>戒指</dt><dd><b>风暴 灵指</b>　可优先比较
+                    <small>10 力、6 敏、全元素抗性 5%、额外 20% 冰抗。若要替换，尽量保住力量、冰抗，补生命或混沌抗性。</small></dd></div>
+                <div><dt>戒指</dt><dd><b>灾祸 之旋</b>　保留回蓝
+                    <small>133 魔力、48% 魔力再生率、33% 冰抗、29% 电抗、12% 混沌抗性。</small></dd></div>
+                <div><dt>腰带</dt><dd><b>嵌合 护绳</b>　试转前继续用
+                    <small>177 生命、45 魔力、26% 冰抗。拿到罪罚拖绳后先存好旧腰带。</small></dd></div>
+            </dl>
+        </article>
+        <div>
+            <article>
+                <h4>现在　·　站在城里检查两件事</h4>
+                <div class="plan-list">
+                    <label><input type="checkbox" data-plan="resist"><span><b>换鞋后复查三抗</b>
+                        <small>旧面板的 75% 可能有溢出。若火抗低于 75%，优先在空孔补火抗。末日 套靴挂牌时有 18% 电抗，覆盖符文前先确认扣掉它仍够电抗。</small></span></label>
+                    <label><input type="checkbox" data-plan="drain"><span><b>红药不再扣蓝</b>
+                        <small>旧的「眼昏的」恢弘生命药剂 5 秒回 1428，按回复量的 15% 扣魔力，约 214 蓝。捡到不扣蓝的先顶上，无需等 60 级。旧恢弘魔力药剂 2 秒回 222，每秒获 0.15 充能，暂可用。</small></span></label>
+                </div>
+            </article>
+            <article class="slim" id="myFlasks">
+                <h4>60 级　·　找两瓶终极药剂</h4>
+                <p>需要换底子，旧药不会自动升级。以下是无词缀的基础值，选成品时对比实际回复量、速度和每次消耗。</p>
+                <div class="plan-list">
+                    <label><input type="checkbox" data-plan="life"><span><b>先红　终极生命药剂</b><small>3 秒回 920。优先不扣魔力、回复量高的，别只看名称就丢掉旧药。</small></span></label>
+                    <label><input type="checkbox" data-plan="mana"><span><b>后蓝　终极魔力药剂</b><small>3 秒回 310。旧蓝药每秒回复更快，优先找提高回复量、降低充能消耗且不扣血的成品。</small></span></label>
+                </div>
+                <p class="plan-banner"><b>另存一套给亡灵球</b>　按启动表留「立即回复、回复量降低 50%」的红蓝药。两瓶都要看清瞬回词缀，装罪罚拖绳试跑时再换。</p>
+            </article>
+            <article class="slim">
+                <h4>64 级　·　先升宝石，再看要不要花钱</h4>
+                <p>全抗够、首领打得稳，就留着崇高石给涉灵和罪罚拖绳。缺抗或缺力量先比较风暴 灵指，生存不足再找能保住智慧和火电抗的高生命、高护盾胸甲。</p>
+                <p>双魔侍继续玩才看 +3 权杖。换后若精魂不够原队，或转型临近，就保留现在的 +2。<b>鞋、头、项链先不买。</b></p>
+            </article>
+        </div>
+    </div>
+    <div class="plan-title" id="mySwitch">
+        <small>01 C　/　转一键亡灵球</small><h3>65 级开始试，首领战不断球再转</h3>
+        <span id="orbCount" class="plan-checks"></span><a href="./one-click-minions.html#skills">完整技能与插孔 ↗</a>
+    </div>
+    <p class="lead">58–64 级继续双魔侍，顺路备装。65–74 级找低风险区域试跑，缺任何一项就先沿用原队。75 级后循环稳定再追加预算。这里的等级是建议，58 级能切出替代牺牲只代表学得会。</p>
+    <div class="plan-split" id="orbTasks">
+        <article>
+            <h4>在城里备齐　·　先别洗点</h4>
+            <div class="plan-list">
+                <label><input type="checkbox" data-plan="kit"><span><b>① 涉灵、罪罚拖绳、两瓶瞬回药和属性</b>
+                    <small>若涉灵要求 51 力，你原来 49 力还差 2。试法杖主手、原权杖副手，摘法器和旧腰带会少 20% 火抗、30% 电抗、26% 冰抗、19 智慧，还要重算鞋上的抗性。留好原装。</small></span></label>
+                <label><input type="checkbox" data-plan="spectre"><span><b>② 另抓歹毒诞子，旧军卫留着</b>
+                    <small>第五章费欧普洛斯贫民窟，先脱涉灵，停掉会吃尸体的技能，拿新束缚灵体抓同名目标。试跑时旧军卫和魔侍数量调到 0。</small></span></label>
+                <label><input type="checkbox" data-plan="spirit"><span><b>③ 常驻开齐后，精魂还能开出新灵体</b>
+                    <small>替代牺牲 60 ＋ 饕餮飨宴 30 ＋ 召唤生物死亡时施放 30，基础共 120。以原来 187 算，还剩 67。若第五章菌潮之心的 +40 尚未领，使用奖励后其他不变可到 227，余 107。两组武器分别核对。</small></span></label>
+                <label><input type="checkbox" data-plan="ward"><span><b>④ 符文结界能付一发苦涩死亡</b>
+                    <small>装完辅助再读消耗。看符文结界，原来的 1481 能量护盾不能代替它。检查胸甲、头盔的符文和生命药回结界效果。</small></span></label>
+            </div>
+            <div class="row"><a href="./one-click-minions.html#gear">装备与符文 ↗</a><a href="./one-click-minions.html#spectre">灵体辨认 ↗</a><a href="./one-click-minions.html#budget">精魂和结界计算 ↗</a></div>
+        </article>
+        <article>
+            <h4>人形试跑　·　先走动，再打首领</h4>
+            <p><b>召唤生物死亡时施放</b> 的第一孔放苦涩死亡，第二孔放狼吞虎咽。鞋子给的<b>降解</b>再插一颗狼吞虎咽。腰带喝药触发间歇冰泉，追踪球来自苦涩死亡。</p>
+            <div class="plan-list">
+                <label><input type="checkbox" data-plan="loop"><span><b>⑤ 移动能出球，灵体和结界能补回</b>
+                    <small>两组都开替代牺牲，第一组召灵体。靠近敌人走动，观察灵体减少、死亡积能、出球。收残片，手按饕餮复活，喝红药看结界是否回升。</small></span></label>
+                <label><input type="checkbox" data-plan="boss"><span><b>⑥ 没有小怪补充时，打首领也能循环</b>
+                    <small>连续几轮不缺灵体、充能、结界或魔力，才考虑退旧点。先收好术士里的法术。心灵升华与异能魔力留到魔力够用后。</small></span></label>
+            </div>
+            <p class="plan-banner" id="switchResult" aria-live="polite"></p>
+            <p>中途断球就脱涉灵，关新常驻、收新灵体，换回末日 套靴、嵌合 护绳、权杖、法器和原双药，再开双魔侍、军卫和狂灵。</p>
+            <div class="row"><a href="./one-click-minions-45.html#asc">按顺序退点 ↗</a><a href="./one-click-minions-45.html#check">试跑与回退 ↗</a><a href="./one-click-minions.html#try">断球排查 ↗</a></div>
+        </article>
+    </div>
+    <p class="hint">以上实装与技能等级是 58 级记录。改等级只切换建议，勾选由你确认。页面不连接游戏账号，也不会把预览过的装备算作已买。</p>
 </div>
 <details><summary>展开 1–90 级路线表与宝石需求</summary><div id="levelTable"></div></details>
 <details><summary>逐级查天赋 · 1–90 级，每级新增哪些点</summary>
@@ -131,8 +331,8 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 <p>把<b>替罪羔羊 II 插在愤怒狂灵上</b>，让狂灵始终可被引爆。I 级只改变选取优先级。火墙要自己放，等狂灵靠近首领后，用瓦斯之箭铺云，再按焚焰使的烈火牺牲。避开危险招式再按也来得及，气云基础持续 8 秒。</p>
 <h3>能引爆但伤害低，先查减抗等级</h3>
 <p>第三章阿扎卡泥沼的<a href="https://poe2db.tw/cn/The_Azak_Bog" target="_blank" rel="noopener">沼泽老妪</a>有 40 级。7 级元素要害和寒霜爆都只能对 39 级及以下的敌人施加减抗。两颗都升到 <b>8 级</b>，再去打她。</p>
-<p class="hint">按敌人等级查两颗宝石，分别看面板。7 级可覆盖至 39 级，8 级至 43 级，11 级至 56 级，15 级至 74 级，17 级至 78 级。</p></div><div class="panel slim"><b>按键与简化操作</b>　鼠标右键火墙，Q 瓦斯之箭，W 烈火牺牲（焚焰使命令），E 寒霜爆，R 元素要害。把爆灵术和猎犬命令放在两个自己顺手的备用键。使用 WASD 移动时，把 W 上的技能移到鼠标侧键。</div></section><section id="skills"><h2><i>03</i>技能与辅助怎么插</h2>
-<p class="lead">每行左边是技能，右边是辅助。两孔先装前两颗，第三孔按备注补。点宝石看属性需求和效果，选装技能不用全部开启。</p>
+<p class="hint">按敌人等级查两颗宝石，分别看面板。7 级可覆盖至 39 级，8 级至 43 级，11 级至 56 级，15 级至 74 级，17 级至 78 级。</p></div><div class="panel slim"><b>双魔侍手动按键示例</b>　术士代放寒霜爆时，E 可留空。全手动时，鼠标右键火墙，Q 瓦斯之箭，W 烈火牺牲（焚焰使命令），E 寒霜爆，R 元素要害。把爆灵术和猎犬命令放在两个自己顺手的备用键。使用 WASD 移动时，把 W 上的技能移到鼠标侧键。</div></section><section id="skills"><h2><i>03</i>技能与辅助怎么插</h2>
+<p class="lead"><a href="#myGems">先看 58 级升石顺序 ↑</a>　下方「58 级双魔侍」按分享配置给出省蓝调整。每行左边是技能，右边是辅助或交给术士的法术。两孔先装前两颗，第三孔按备注补。点宝石看属性需求和效果，选装技能不用全部开启。</p>
 <div class="quick"><a href="#cn">瓦尔军卫抓哪只？看实机图 ↓</a><a href="#guardLinks">军卫清图和打王换孔 ↓</a><a href="#guardBudget">160 精魂怎么分 ↓</a></div>
 <div class="row tabs" id="setTabs"></div><div id="gemlist" class="panel"></div>
 <div class="pair">
@@ -162,7 +362,7 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 <details><summary>全部 110 点清单 · 可按天赋名称找路径</summary><input id="findNode" type="search" placeholder="输入中文名、英文名或天赋点号" aria-label="查找天赋"><div id="nodesTable"></div></details>
 </section>
 <section id="asc"><h2><i>05</i>狱火师的四次升华</h2>
-<p class="lead">默认按三猎犬路线走。喜欢少按键，第二次升华先点忠诚兽群。想让恶魔术士早点代施法，且能持续支付魔力消耗，可以调换下方第 2、3 组的顺序。</p>
+<p class="lead"><b>58 级已有猎犬和恶魔术士。</b> 先保留科塔席家臣，试跑通过后再按<a href="./one-click-minions-45.html#asc">转型顺序退点</a>。下图为通用三猎犬路线。喜欢少按键，第二次升华先点忠诚兽群。想让恶魔术士早点代施法，且能持续支付魔力消耗，可以调换下方第 2、3 组的顺序。</p>
 <div id="ascend"></div>
 <details><summary>二升怎么选，什么时候换顺序？</summary>
 <p><b>三猎犬先行</b>　首升点猎犬，二升点忠诚兽群，多两只猎犬。清小怪主要靠火墙、狂灵和召唤物自动攻击。遇到走位频繁的首领，可以等站稳再铺气云。</p>
@@ -286,7 +486,7 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 </div><p class="hint">两份剧情配装取自 <a href="https://poe2db.tw/cn/account" target="_blank" rel="noopener">WeGame 玩家分享库 ↗</a>，与上面的天梯角色分开记录。技能栏能看到装了什么，无法确认所有技能是否同时开启。</p></section>
 
 <section id="gear"><h2><i>06</i>装备怎么挑，交易怎么搜</h2>
-<p class="lead">以下是单人开荒的试搜建议。装备图用于辨认部位。预算有限时先解决生存和主力技能的需求，别把所有条件一次填满。</p>
+<p class="lead"><a href="#myGear">先看 58 级实装和替换顺序 ↑</a>　以下是通用的单人开荒试搜建议。装备图用于辨认部位。预算有限时先解决生存和主力技能的需求，别把所有条件一次填满。</p>
 <div class="panel slim">
 <div class="tradehead"><div><h3>国服网页市集</h3>选「瓦尔克拉斯征服者」普通赛季，设定等级和预算。<br><small>腾讯市集需登录。国际服另用 <a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2">GGG 交易站 ↗</a>。</small></div><a class="cta" target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2">打开国服市集 ↗</a></div>
 <div class="row tabs" id="shopping"></div><div id="shopPlan"></div>
@@ -296,7 +496,8 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 <details><summary>商人高亮和低预算换装顺序</summary><div id="regex"></div><p class="hint">保留双引号粘贴到城镇商店。没有高亮时可换成单个词。</p><p>低预算先买一把 +1 或 +2 召唤等级的蓝权杖。次级命令精华可把合适的蓝权杖升级为稀有并添加 35–44% 在场友军伤害，制作前核对道具提示。开不出下一只召唤物时，优先换能补足精魂缺口的装备。</p></details></section><section id="quest"><h2><i>07</i>六章速通检查单</h2><p class="lead">只列这套流派值得绕路的目标。勾选记录保存在本机浏览器，任务点输入框仍按你实际领到的数字填写。每章标题可打开路线资料。</p><div class="checks"><strong id="progress"></strong><progress max="20" value="0" id="bar"></progress><button id="reset">清除勾选</button></div><div class="trip" id="quests"></div></section>
 <section id="help"><h2><i>08</i>打起来不顺，先查这里</h2><div id="faq"></div></section>
 <section id="refs"><h2><i>09</i>版本与资料</h2>
-<p>2026 年 12 月 14 日离线补充版。国服样本沿用 12 月 13 日的记录。以 1.0 技能数据、GGG 天赋树和简中版本说明为基础，加入 WeGame 普通赛季榜单记录与两份国服自愿公开配装。 本页为推荐路线，未实测整段剧情与首领计时。技能和词缀若有热更新，请以客户端为准。</p>
+<p>2026 年 12 月 15 日更新个人进度。实装来自 58 级 WeGame 分享与后续换鞋确认。升石顺序和转型时间为建议，未实测换装后的抗性、耗蓝和亡灵球循环。</p>
+<p>开荒资料沿用 2026 年 12 月 14 日离线补充版。国服样本沿用 12 月 13 日的记录。以 1.0 技能数据、GGG 天赋树和简中版本说明为基础，加入 WeGame 普通赛季榜单记录与两份国服自愿公开配装。 本页为推荐路线，未实测整段剧情与首领计时。技能和词缀若有热更新，请以客户端为准。</p>
 <div id="sources"></div>
 <p class="hint">怪物实机图来自 POE2 Spectre Wiki。游戏原画、技能和物品图标归 Grinding Gear Games 所有，图像取自 PoE2DB。简中、繁中与英文名称可能因本地化更新而改变。正文、图标和天赋树可离线使用，资料与交易链接需要联网。文件移动、浏览器隐私模式或禁止本地存储时，进度可能无法保留。</p><a href="#top">返回顶部 ↑</a></section>
 </main><dialog id="pop"><button id="close" aria-label="关闭">×</button><div id="modal"></div></dialog><div role="status" id="toast"></div>
@@ -356,6 +557,17 @@ $('spectreSupports').innerHTML=['Multishot_II','Fire_Attunement','Feeding_Frenzy
 $('bossSupport').innerHTML=chain('Raging_Spirits Sacrificial_Lamb_II');
 const stages=X.stages.map(([n,...fields],i)=>[n,n+(i<7?'–'+(X.stages[i+1][0]-1)+' 级':' 级以上'),...fields]);
 const configs=X.configs.map((x,i)=>[['1–5 级','6–13 级','14–30 级','31–64 级','40 级打王','异界清图','异界首领'][i],x]);
+// 只列本次角色的主力连接。离线图鉴未收录的快速攻击 II 用正文标明。
+const currentConfig = configs.length;
+configs.push(['58 级双魔侍', [
+    ['Skeletal_Arsonist', 'Multishot_II Fire_Attunement', '<b>第三孔 · 快速攻击 II。</b> 分享时 12 级，优先升 14。首领附近有狂灵时下令引爆。'],
+    ['Skeletal_Sniper', 'Fire_Attunement Bidding_II Elemental_Armament_II', '分享时 12 级，第二颗 14 级给它。首领站定再铺瓦斯之箭。'],
+    ['Bind_Spectre', 'Multishot_II Fire_Attunement', '已绑定瓦尔军卫，12 级。两只主力升完再升它。<a href="#guardLinks">第三孔和首领换孔 ↓</a>'],
+    ['Raging_Spirits', 'Prolonged_Duration_I Sacrificial_Lamb_II', '11 级，替罪羔羊建议用 II。额外有 10 精魂和空孔再加清晰 I。'],
+    ['Demon_Magus', 'Frost_Bomb', '术士 14 级。这里是省蓝建议，分享时装的是元素要害。先单独放一颗寒霜爆，确认蓝够再加其他法术。'],
+    ['Elemental_Weakness', '', '13 级，从术士中取出，独立放在技能栏。打首领手放一次，诅咒快结束时再补。'],
+    ['Flame_Wall', '', '12 级，先手放叫狂灵。缺蓝别连续铺墙。<a href="#myGems">回到最少升石顺序 ↑</a>']
+]]);
 const gemLv=[[1,1,4],[3,2,9],[6,3,14],[10,4,21],[14,5,28],[18,6,35],[22,7,41],[26,8,48],[31,9,57],[36,10,65],[41,11,74],[46,12,82],[52,13,92],[58,14,103],[64,15,113],[66,16,116],[72,17,126],[78,18,137],[84,19,147],[90,20,157]];
 $('levelTable').innerHTML='<p class="hint">数值按纯'+X.req+'技能的基础需求列出。达到等级后还要拿到对应宝石。混合属性、装备与升华自带技能单独看游戏内说明。点等级可跳到当前配置。</p>'+table(['角色','技能宝石',X.req,'重点技能','本阶段目标'],gemLv.map(([l,t,r])=>{
  let st=stages.findLast(s=>l>=s[0]);return ['<button class="tlink" data-lvl="'+l+'">'+l+' 级 ↗</button>',t+' 级',r,st[4].split(' ').slice(0,2).map(k=>pic[k][0]).join('、'),st[2]]
@@ -379,6 +591,8 @@ const tasks=[
 ].map(([a,b,c],i)=>[a,b,c.concat([X.quests[i]])]);
 const links=[
 ['构筑依据',X.sources],
+['58 级进度',[['技能宝石','Uncut_Skill_Gem'],['寒霜爆','Frost_Bomb'],['元素要害','Elemental_Weakness'],['术士耗蓝','https://poe2db.tw/us/Demon_Magus'],['清晰 I','Clarity_I'],['焚焰使','Skeletal_Arsonist'],['神射手','Skeletal_Sniper'],['苦痛奉献','Pain_Offering']]],
+['换药与转型',[['生命药剂','Life_Flasks'],['魔力药剂','Mana_Flasks'],['第五章精魂','https://www.pathofexile2guide.com/how-to-get-spirit/'],['替代牺牲','Sacrifice'],['涉灵','Corpsewade'],['苦涩死亡','Bitter_Dead'],['腾讯原表 · 启动版','https://docs.qq.com/sheet/DYVdQZVVmc0tXQWVw?tab=uyg1dq']]],
 ['国际服 1.0',[['GGG 版本公告','https://pathofexile2.com/community/post/683'],['简中补丁','Version_1.0.0'],[D.title+'升华',D.classname],['升华试炼','https://poe2db.tw/Ascendancy_class']]],
 ['宝石数据',[['简中技能','Skill_Gems'],['繁中技能','https://poe2db.tw/tw/Skill_Gems'],['辅助宝石','Support_Gems'],['精魂宝石','Spirit_Gems'],['低等工匠石','Lesser_Jewellers_Orb']]],
 ['天赋原图',[['GGG 数据','https://github.com/grindinggear/poe2-skilltree-export/tree/1.0.0'],['PoE2DB 天赋树','passive-skill-tree/'],['PoB 1.0 节点','https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/blob/dev/src/TreeData/1_0/tree.lua'],['角色原画',D.art]]],
@@ -492,20 +706,135 @@ function allnodes(){
 }
 $('findNode').oninput=allnodes;allnodes();
 bounds();new ResizeObserver(()=>{bounds();locate(whole)}).observe(canvas);
+// 58 级记录独立于六章检查单。升级只预览建议，不替玩家勾选装备或试跑结果。
+const planChecks = Array.from(document.querySelectorAll('input[data-plan]'));
+const coreTasks = Array.from($('coreTasks').querySelectorAll('input'));
+const orbTasks = Array.from($('orbTasks').querySelectorAll('input'));
+const savedPlan = new Set(mem.plan58 || []);
+const coreIcons = ['Frost_Bomb', 'Skeletal_Arsonist', 'Skeletal_Sniper'];
+coreTasks.forEach((input, i) => input.insertAdjacentHTML('afterend', icon(coreIcons[i])));
+
+// 每个节点表示到达该角色等级时要做的检查。中间等级不额外安排消费。
+const route58 = [
+    [58, '补减抗，再升两只主力', '寒霜爆至少 12。两颗 14 级优先给焚焰使、神射手。'],
+    [59, '主装备先不换', '补完三颗核心，检查第五章 +40 精魂奖励。留意不扣蓝的红药。'],
+    [60, '先换终极红药，再看蓝药', '找高回复、不扣另一种资源的成品。转型的瞬回双药另存。'],
+    [61, '检查 62 级以上的怪', '遇到 62–66 级怪，寒霜爆和元素要害都要有效 13 级。'],
+    [62, '另备一颗束缚灵体', '顺路抓歹毒诞子，瓦尔军卫留在原宝石上。没抓到也能继续推图。'],
+    [63, '留出 15 级宝石和属性', '先看现有主力是否达到 14。换装后保住 113 智慧，核对涉灵的力量要求。'],
+    [64, '15 级先给焚焰使，再给神射手', '仍用双魔侍再投石。缺抗或力量看风暴 灵指，容易被秒看胸甲，没缺口就存钱。'],
+    [65, '人形试跑亡灵球', '先备齐前四项。走动能出球、灵体能复活、红药能补结界，再试首领。'],
+    [66, '还玩双魔侍就看 16 级石', '优先焚焰使、神射手。已经转型就把高阶石留给苦涩死亡。'],
+    [67, '进 67–72 级区域前查减抗', '若仍用双魔侍，两颗减抗有效等级都要到 14。不要为过渡装备花大钱。'],
+    [72, '核对 17 级石的智慧需求', '未转型继续升主力。打 73–74 级怪时，两颗减抗至少有效 15 级。'],
+    [75, '循环稳定再追加预算', '先看结界与魔力，再比较冰霜法术等级和明光丝缕。仍会断球就先排查。']
+];
+
+// 根据等级和勾选返回本级最早尚未完成的一项，跳级也能看见遗漏。
+function nextTask(l, firstCore, firstOrb) {
+    if (l < 58) return ['查看下方通用路线', '准备好后，点「58 · 实装」返回双魔侍记录。', '#myGems'];
+    if (l >= 65 && !firstOrb) return ['已通过亡灵球试跑', '可按过渡页分批退点。换完升华后再检查两组精魂和首领续航。', '#mySwitch'];
+    if (l >= 65) return [firstOrb.parentElement.querySelector('b').textContent, '按下方转型清单逐项核对。条件不够就继续双魔侍，保留原装备和升华。', '#mySwitch'];
+    if (!savedPlan.has('resist')) return ['换上末日 套靴后复查火抗', '换鞋前显示 75%，换后要重新看。再确认红药不会扣蓝。', '#myGear'];
+    if (l >= 60 && !savedPlan.has('life')) return ['检查终极生命药剂', '先解决扣蓝词缀，再比较回复量。当前双魔侍先用续航药。', '#myFlasks'];
+    if (l >= 60 && !savedPlan.has('mana')) return ['比较终极魔力药剂', '基础总量更高，但旧蓝药回得快。换成品时看每秒回复和充能。', '#myFlasks'];
+    if (!savedPlan.has('drain') && !savedPlan.has('life')) return ['先停用扣蓝的红药', '有普通替代品就换。术士只放寒霜爆，元素要害留给首领手放。', '#myGear'];
+    if (firstCore) return [firstCore.parentElement.querySelector('b').textContent, '完成后在下方勾选。已达到最低建议就可以继续下一项。', '#myGems'];
+    if (l <= 60) return ['主力补到 14，留好精魂宝石', '继续用 +5 召唤。第五章检查 +40 精魂，14 级精魂宝石先留给替代牺牲。', '#myGems'];
+    return ['备齐亡灵球的装备与灵体', '先备齐前四项，原来的军卫、权杖和腰带都要保留。', '#mySwitch'];
+}
+
+// l 为预览等级。复用原表的宝石等级和智慧门槛，不推断个人技能是否已经升级。
+function updatePlanner(l) {
+    const firstCore = coreTasks.find(input => !input.checked);
+    const firstOrb = orbTasks.find(input => !input.checked);
+    const [task, detail, anchor] = nextTask(l, firstCore, firstOrb);
+    const milestone = route58.findLast(row => row[0] <= l);
+    const useMilestone = l >= 58 && (l < 65 || Boolean(firstOrb));
+    const [title, hint] = useMilestone ? milestone.slice(1) : [task, detail];
+    $('planTodo').hidden = !useMilestone;
+    $('todoText').textContent = task + '。' + detail;
+    $('todoLink').href = anchor;
+    const [, tier, wisdom] = gemLv.findLast(row => row[0] <= l);
+    const nextTier = gemLv.find(row => row[0] > l);
+    const event = route58.find(row => row[0] === l + 1);
+    const later = route58.find(row => row[0] > l);
+    $('nowLabel').textContent = l + ' 级　/　本级重点';
+    $('nowAction').textContent = title;
+    $('nowHint').textContent = hint;
+    $('tierNow').textContent = tier + ' 级宝石 · ' + wisdom + ' 智慧';
+    $('tierNext').textContent = nextTier
+        ? nextTier[0] + ' 级可用 ' + nextTier[1] + ' 级石，需要 ' + nextTier[2] + ' 智慧。等级到了还需要对应的未切割宝石。'
+        : '已到本表最高一档。装备加成另算，请核对实际智慧。';
+
+    $('nextLabel').textContent = l < 100 ? '升到 ' + (l + 1) + ' 级　/　下一步' : '100 级　/　后续';
+    if (l < 57) {
+        $('nextAction').textContent = stages.findLast(row => row[0] <= l + 1)[2];
+        $('nextHint').textContent = '查看下方开荒路线与逐级天赋表。';
+    } else if (l >= 65 && !firstOrb) {
+        $('nextAction').textContent = '按亡灵球路线升主力法术';
+        $('nextHint').textContent = '先核对新等级苦涩死亡的结界消耗，确认能持续出球再升级。';
+    } else if (event) {
+        $('nextAction').textContent = event[1];
+        $('nextHint').textContent = event[2];
+    } else {
+        $('nextAction').textContent = l < 75 ? '补齐试跑条件，暂缓洗点' : '按首领战表现补缺口';
+        $('nextHint').textContent = later ? '下个节点在 ' + later[0] + ' 级，' + later[1] + '。' : '断球先查结界、灵体和双药。循环稳定再升级输出。';
+    }
+    $('coreCount').textContent = '最低目标 ' + coreTasks.filter(input => input.checked).length + ' / 3';
+    $('orbCount').textContent = '已核对 ' + orbTasks.filter(input => input.checked).length + ' / 6';
+    $('switchResult').textContent = firstOrb ? '先完成 ' + firstOrb.parentElement.querySelector('b').textContent
+        : '六项已确认。保存原配置截图，再按过渡页分批调整，换完每一批都重新试跑。';
+    // 这里只计算升级带来的一个天赋点，实领任务点由上方输入另算。
+    const nextPoint = budget + 1;
+    if (l >= 65 && !firstOrb) {
+        $('nextPassive').innerHTML = '已通过试跑。转型后请改看 <a href="./one-click-minions.html#tree">亡灵球天赋路线 ↗</a>。';
+    } else if (l < 100 && nextPoint <= 110) {
+        $('nextPassive').innerHTML = '沿用双魔侍路线、任务点不变时，' + (l + 1) + ' 级新增的一点可选 '
+            + '<button type="button" class="tlink" data-jump="' + nextPoint + '">#' + nextPoint + ' '
+            + RT[nextPoint][2] + ' ↗</button>。';
+    } else {
+        $('nextPassive').textContent = '';
+    }
+    $('levelUp').disabled = l >= 100;
+    $('milestones').querySelectorAll('button').forEach(button => {
+        button.setAttribute('aria-pressed', Number(button.dataset.at) === l);
+    });
+}
+
+for (const input of planChecks) {
+    input.checked = savedPlan.has(input.dataset.plan);
+    input.onchange = () => {
+        if (input.checked) savedPlan.add(input.dataset.plan);
+        else savedPlan.delete(input.dataset.plan);
+        mem.plan58 = Array.from(savedPlan);
+        save();
+        updatePlanner(mem.lv);
+    };
+}
+$('levelUp').onclick = () => level(mem.lv + 1);
+$('milestones').onclick = e => {
+    const button = e.target.closest('button[data-at]');
+    if (button) level(button.dataset.at);
+};
+
 let automatic=mem.auto!==false;
 function level(value){
  let l=clamp(value,1,100),which=stages.findLastIndex(s=>l>=s[0]),stage=stages[which];
+ // 只在初次显示或跨过个人记录的等级时调整折叠状态。
+ if (mem.lv == null || (mem.lv < 58) !== (l < 58)) $('classicPlan').open = l < 58;
  $('lv').value=l;$('rng').value=l;
  let b=automatic?qEstimate(l):clamp($('bonus').value,0,40);
  $('bonus').value=b;$('auto').classList.toggle('active',automatic);$('auto').textContent=automatic?'估算中 · 可改':'恢复估算';
  mem.lv=l;mem.bonus=b;mem.auto=automatic;save();
  budget=l-1+b;const v=RT[Math.min(110,budget)],g=gemLv.filter(x=>x[0]<=l).at(-1);
+ updatePlanner(l);
  tabs('stages',stages.map(s=>s[1]),which,i=>level(stages[i][0]));
  $('stage').innerHTML='<div><h3 class="stageTitle"><span>Lv. '+l+'</span>　'+stage[2]+'</h3><p>'+stage[3]+'</p><div class="chain">'+stage[4].split(' ').map(k=>gem(k)).join('')+'</div></div><div><div class="step"><b>宝石</b><div>纯智慧技能可用到 '+g[1]+' 级宝石，需 '+g[2]+' 智慧。<a href="#skills">查看搭配 ↓</a></div></div><div class="step"><b>装备</b><div>'+stage[5]+'</div></div><div class="step"><b>首领</b><div>'+stage[6]+'</div></div></div>';
  $('lvlNote').textContent=(automatic?'任务点按常见剧情进度估算，可手动改成你领到的实际点数。':'已固定任务点，升级后请自行更新，或点恢复估算。')+' 升华、装备与临时增益不计入。';
  let target=RT.findIndex((v,i)=>i>budget&&v[5]);
  $('budget').innerHTML='<div><b>'+(l-1)+' 升级点 + '+b+' 任务点 = '+budget+' 点</b>　'+(budget>110?'本路线到第 110 点，余点按需求自由安排':budget?'点至「'+v[2]+'」':'升级后从职业起点开始')+(target>0?'，下个大点为 #'+target+' '+RT[target][2]:'')+'</div><button class="tlink" data-jump="'+Math.min(budget||1,110)+'">定位天赋 ↗</button>';
- setGems(l<6?0:l<14?1:l<31?2:l<65?3:5);shop(l<14?0:l<31?1:l<65?2:3);byLevel(Math.min(5,Math.floor((l-1)/15)));go(budget||1);
+ setGems(l<6?0:l<14?1:l<31?2:l<58?3:l<65?currentConfig:5);shop(l<14?0:l<31?1:l<65?2:3);byLevel(Math.min(5,Math.floor((l-1)/15)));go(budget||1);
 }
 $('rng').oninput=()=>level($('rng').value);
 $('lv').onchange=()=>level($('lv').value);$('lv').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
@@ -549,7 +878,7 @@ function tradeLanguage(i){
 byLevel(0);tradeLanguage(1);
 
 
-const toolSets={inf:['精魂够开几只神射手？','选择进度算例，或直接填当前武器组的总精魂和实际保留。40 级算例按两颗 10 级魔侍宝石和 30 精魂狂灵计算。军卫算例在其他保留中另计一只灵体，按你的实际费用修改。',[['可用精魂总量',130],['狂灵、灵体等其他保留',30],['每只神射手',41],['每只焚焰使',47],['焚焰使数量',1]],([a,b,c,d,e])=>{
+const toolSets={inf:['精魂够开几只神射手？','58 级算例用 187 精魂，狂灵 30 加一只军卫按 37 计。基础费用下，一焚两射余 12。装备等级加成、辅助和精魂减免会改变实付，先按技能栏修正。40 级算例按两颗 10 级魔侍宝石和 30 精魂狂灵计算。军卫算例在其他保留中另计一只灵体，按你的实际费用修改。',[['可用精魂总量',130],['狂灵、灵体等其他保留',30],['每只神射手',41],['每只焚焰使',47],['焚焰使数量',1]],([a,b,c,d,e])=>{
    if(!c||(!d&&e))return ['请核对召唤物保留','输入技能面板上每只需保留的精魂。'];
    const rest=a-b-d*e,n=Math.max(0,Math.floor(rest/c));
    if(rest<0)return ['精魂不足，还差 '+(-rest)+' 点。','先减少其他保留或焚焰使数量，再考虑添加神射手。'];
@@ -562,18 +891,21 @@ $('toolBox').innerHTML='<h3>'+toolTitle+'</h3><p>'+toolDesc+'</p><div class="too
 function calculate(){
  const values=fields.map(([name,n],i)=>{const v=$('input'+i).valueAsNumber;return Number.isInteger(n)?Math.floor(v):v});
  const [title,msg]=values.some(v=>!Number.isFinite(v)||v<0||v>100000000)?['请核对输入','每一项都需要填数字，不使用的费用可填 0。']:formula(values);
- $('toolResult').innerHTML='<div><b>'+title+'</b><br>'+msg+'</div><button type="button" id="sample">恢复 40 级双魔侍</button>';
- $('sample').onclick=()=>showPreset(3)
+ $('toolResult').innerHTML='<div><b>'+title+'</b><br>'+msg+'</div><button type="button" id="sample">恢复 58 级算例</button>';
+ $('sample').onclick=()=>showPreset(personalPreset)
 }
 $('toolBox').oninput=calculate;
 const presets=[['6 级 · 宝石 3',[100,0,50,50,1]],['10 级 · 宝石 4',[130,30,41,47,1]],['三章奖励后 · 宝石 9',[160,30,35,44,1]],['40 级 · 双魔侍',[160,30,33,42,1]],['40 级 · 军卫按 32',[160,62,33,42,1]],['40 级 · 军卫按 50',[160,80,33,42,1]],['五章奖励后 · 宝石 12',[200,30,33,42,2]],['异界 · 宝石 15',[200,30,31,40,1]]];
+// 假设军卫保留不变。升级与换装后的费用仍需按客户端输入。
+const personalPreset = presets.length;
+presets.push(['58 级 · 双魔侍与军卫',[187,67,33,42,1]],['主力 14 级 · 基础费用',[187,67,31,40,1]]);
 $('toolBox').querySelector('p').insertAdjacentHTML('afterend','<div id="cnExamples" class="row tabs" aria-label="精魂算例"></div>');
 function showPreset(i){
  tabs('cnExamples',presets.map(e=>e[0]),i,showPreset);
  if(i>=0){presets[i][1].forEach((v,j)=>$('input'+j).value=v);calculate()}
 }
 $('toolBox').oninput=()=>{showPreset(-1);calculate()};
-showPreset(3);
+showPreset(personalPreset);
 
 
 let checks=new Set(Array.isArray(mem.checks)?mem.checks:[]);
@@ -592,7 +924,11 @@ function high(){
  if(k!==lastLit){navLinks.forEach((a,i)=>a.classList.toggle('lit',k===i));let el=navLinks[k],n=el.parentElement;n.scrollLeft=el.offsetLeft-n.offsetLeft-(n.clientWidth-el.clientWidth)/2;lastLit=k}
 }
 window.addEventListener('scroll',high,{passive:true});
-$('bonus').value=mem.bonus||0;level(mem.lv||40);high();
+// 首次迁移时保留更高等级、实领任务点和旧勾选。之后允许回看任意低等级。
+const startLevel = mem.plan58 ? mem.lv : Math.max(58, mem.lv || 0);
+mem.plan58 = Array.from(savedPlan);
+$('classicPlan').open = startLevel < 58;
+$('bonus').value=mem.bonus||0;level(startLevel);high();
 
 
 </script></body></html>
