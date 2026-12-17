@@ -169,7 +169,7 @@ footer p{margin-top:10px}
 <div class="kicker">流放之路 2　 /　 女巫 · 驱炎使</div>
 <h1>喷泉狱火 <i>2.0</i></h1>
 <p>移动消耗亡灵，喝药触发间歇冰泉，再用霜焰和法杖连续释放元素解放。从瓦尔军卫转型，先把回充和复活跑通。</p>
-<div class="actions"><a class="btn main" href="#wasp">去飞沙沼泽抓毒蜂　↓</a><a class="btn" href="#skills">按现有孔配宝石</a><a class="btn" href="#changes">看作者补充</a></div>
+<div class="actions"><a class="btn main" href="#wasp">毒蜂已抓，设置数量　↓</a><a class="btn" href="#skills">按现有孔配宝石</a><a class="btn" href="#changes">看作者补充</a></div>
 </div></header>
 <main class="wrap">
 <div class="flow">
@@ -183,14 +183,14 @@ footer p{margin-top:10px}
 <div class="duo">
 <article class="box">
 <span class="slot">已备好试装　 /　 暂不花神圣石</span>
-<h3>下一步，另抓一只血匪毒蜂</h3>
+<h3>已抓到血匪毒蜂，先开 4 只</h3>
 <p>原军卫留着刷图。先用 <b>163 精魂权杖＋苍空真实之卫</b> 测试喝药、出泉和复活。没有触发杖时只能测试手套这一路元素解放。</p>
 <p>换装后把 <b>5 级冰泉、9 级霜焰、15 级降解</b> 展开。上次试装时三组插孔都是空的，先装好下方六颗辅助。</p>
 <p><a href="#gear">核对两套装备</a>　<a href="#calculator">算精魂和抗性</a>　<a href="#respec">先挪哪 6 点</a></p>
 </article>
 <article class="box">
 <div class="bar"><h3>试跑清单</h3><span class="ice" id="trialCount"></span></div>
-<label class="check"><input type="checkbox" data-task="wasp"><span>抓到「灵体：血匪毒蜂」，保留军卫宝石</span></label>
+<label class="check"><input type="checkbox" data-task="wasp" checked><span>抓到「灵体：血匪毒蜂」，保留军卫宝石</span></label>
 <label class="check"><input type="checkbox" data-task="supports"><span>给涉灵、蓝焰护腕、罪罚拖绳各装两颗辅助</span></label>
 <label class="check"><input type="checkbox" data-task="reserve"><span>开齐三个常驻技能，单独准备低级爆灵术</span></label>
 <label class="check"><input type="checkbox" data-task="revive"><span>人形能连续消耗毒蜂、拾取残片并手动复活</span></label>
@@ -208,8 +208,9 @@ footer p{margin-top:10px}
 <div class="grid">
 <article class="box"><span class="slot">01　先保住尸体</span><h3>暂时换回末日套靴</h3><p>另刻一颗 <a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a>。抓怪时先脱涉灵，暂停爆灵术等会消耗灵柩的技能，免得走过去就把目标消耗掉。</p></article>
 <article class="box"><span class="slot">02　看名字和动作</span><h3>找冲过来的小飞蜂</h3><p>留意血匪女皇附近的蜂群。毒蜂飞得快，会突进贴身攻击。击杀后选中名为 <b>血匪毒蜂</b> 的灵柩使用束缚灵体，跳过血匪女皇。</p></article>
-<article class="box"><span class="slot">03　抓一次就够</span><h3>确认「灵体：血匪毒蜂」</h3><p>换回涉灵，在技能面板调数量。插收割精华、召唤生物专精。先试 4 只，开不下就减少，按单只实际保留计算。</p></article>
+<article class="box"><span class="slot">03　抓一次就够</span><h3>确认「灵体：血匪毒蜂」</h3><p>截图里只有「基础攻击」也抓对了。换回涉灵，插收割精华、召唤生物专精，再看单只实际保留。</p></article>
 </div>
+<div class="route71"><h3>已抓到，但数量还是 0？</h3><p>截图实测每只 <b>17 精魂、595 生命</b>。底部武器组 I、II 都显示 0，表示尚未分配数量。按 G 打开灵体技能，确认组 I 已装备试装权杖，关闭旧召唤物腾出精魂。点组 I 旁的「＋」到 <b>4</b>，组 II 先留 <b>0</b>。</p><p>若仍是每只 17，4 只共用 68 精魂。切换权杖、调整天赋、升级宝石或加辅助后，重新核对面板。<a href="#calculator">按实测值计算</a></p></div>
 <p class="note"><b>为什么用毒蜂？</b>　<a href="https://poe2db.tw/cn/Bloodthief_Wasp">图鉴</a>列出快速移动、飞行、基础攻击和突进。选它是为了让可复活的亡灵跟上角色，供降解和爆灵术消耗。它没有自爆技能。药剂回充靠狼吞虎咽，复活靠<a href="https://poe2db.tw/cn/Grim_Feast">饕餮飨宴</a>收集的残片。</p>
 </section>
 <section id="gear">
@@ -232,8 +233,8 @@ footer p{margin-top:10px}
 <output id="res"></output></div>
 <div><h3>先算能开几只血匪毒蜂</h3>
 <p>替代牺牲 60、饕餮飨宴 30、死亡施放 30，基础合计 120。先关旧军卫、神射手、焚焰使和大法师，装好辅助后，把所有非毒蜂保留合计填在中间。单只保留看自己面板。</p>
-<div class="calc"><label>总精魂<input id="pool" type="number" min="0" value="263"></label><label>其他保留<input id="fixed" type="number" min="0" value="120"></label><label>每只保留<input id="cost" type="number" min="1" placeholder="实测"></label></div>
-<output id="count"></output><p>例如单只 29，剩余 143 可开 4 只，余 27。图鉴数字仅供试算，不用照抄作者的 6 只。</p></div>
+<div class="calc"><label>总精魂<input id="pool" type="number" min="0" value="263"></label><label>其他保留<input id="fixed" type="number" min="0" value="120"></label><label>每只保留<input id="cost" type="number" min="1" value="17"></label></div>
+<output id="count"></output><p>按 263 总量、120 其他保留和单只 17 计算，开 4 只剩 75 精魂。下方实际操作先看能否稳定复活，不用开满。</p></div>
 </div></details>
 <div class="bar"><div class="row filter" id="gearFilter" aria-label="按部位筛选"></div><button id="copyAll">复制未备齐清单</button></div>
 <p class="muted">国服 · 瓦尔克拉斯征服者　点「搜候选」带入「市集条件」，自行核对价格和穿戴要求。金色小字是试装记录，勾选按部位保存，黄鞋与涉灵二选一。</p>
@@ -372,7 +373,7 @@ const skills = [
     ['鞋子赠技','降解',4,'Decompose',['灵柩留存','狼吞虎咽'],'走动启动。若只开一孔先保证狼吞虎咽，之后补灵柩留存。'],
     ['精魂 · 基础 60','替代牺牲',3,'Sacrifice',[],'让可复活的亡灵代替灵柩被消耗。使用两套武器时都要确认开启。'],
     ['精魂 · 基础 30','饕餮飨宴',1,'Grim_Feast',['丰裕残片 II','残片效能','和谐残迹 II','冷却回复 II'],'靠近拾取残片，再手动按饕餮复活。优先把前两颗装齐。'],
-    ['束缚灵体 · 第三章','血匪毒蜂',2,'Bloodthief_Wasp',['收割精华','召唤生物专精'],'到飞沙沼泽，另刻一颗束缚灵体抓毒蜂，保留原军卫。此处要的是可反复消耗的亡灵。'],
+    ['束缚灵体 · 第三章','血匪毒蜂',2,'Bloodthief_Wasp',['收割精华','召唤生物专精'],'保留原军卫宝石，试跑时关掉军卫。血匪毒蜂用于反复消耗和复活，先看数量和保留。'],
     ['升华 · 纵火之契','纵火之契','火','',['火焰专精'],'维持当前魔力，圣杯的魔力溢出能提高收益。'],
     ['升华 · 修罗入魔','走火入魔',6,'Demon_Form',['冷却回复 II'],'变身会持续损血。回充没稳定前先别开。'],
     ['可选 · 最后开','大法师','雷','Archmage',['闪电专精'],'精魂或回复不足就跳过。先保住复活与药瓶循环。']
@@ -549,7 +550,8 @@ function refreshTrialCount() {
 }
 tasks.forEach(task => {
     const name = 'trial-' + task.dataset.task;
-    task.checked = remember(name) === '1';
+    const saved = remember(name);
+    if (saved !== null) task.checked = saved === '1';
     task.onchange = () => {
         remember(name, task.checked ? '1' : '0');
         refreshTrialCount();
@@ -647,7 +649,7 @@ const trialLinks = {
     '替代牺牲':[0,'新刻 · 基础 60 精魂'],
     '饕餮飨宴':[2,'新刻 · 基础 30 精魂'],
     '召唤生物死亡时施放':[3,'新刻 · 基础 30 精魂'],
-    '血匪毒蜂':[2,'另抓 · 第三章']
+    '血匪毒蜂':[2,'已抓 · 主组先开 4 只']
 };
 // 0 表示试装，其余数字为每组的插孔上限。复制清单与当前显示保持一致。
 function showSkills(holes) {
