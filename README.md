@@ -31,7 +31,8 @@
 
 ### 喷泉狱火 2.0
 
-- 2026-12-17 对照 [SAKURABANG 修订文档](https://docs.qq.com/doc/DSENZTGd6UGRxZVdV)，单独维护[分部位市集条件](./geyser-infernalist.html#gear)、[技能插孔](./geyser-infernalist.html#skills)、[112 点路线与升华](./geyser-infernalist.html#tree)和[试跑排查](./geyser-infernalist.html#trial)。71 级实装仅用于计算起点。新页单文件离线可读，勾选与普通天赋进度独立保存。
+- 2026-12-17 对照 [SAKURABANG 修订文档](https://docs.qq.com/doc/DSENZTGd6UGRxZVdV)，单独维护[分部位市集条件](./geyser-infernalist.html#gear)、[技能插孔](./geyser-infernalist.html#skills)、[112 点路线与升华](./geyser-infernalist.html#tree)和[试跑排查](./geyser-infernalist.html#trial)。新页单文件离线可读，勾选与普通天赋进度独立保存。
+- 2026-12-17 补充[71 级试装清单](./geyser-infernalist.html#switch71)、[血匪毒蜂捕捉](./geyser-infernalist.html#wasp)、[六点过渡](./geyser-infernalist.html#respec)与[作者追加的断召处理](./geyser-infernalist.html#changes)。军卫旧装与喷泉试装分列，精魂按试装 263 起算，三抗由玩家输入实测总值。技能默认显示试跑连法，保留完整、四孔、两孔视图。
 - 更新时先看原文 2.0 的替换项，再核对沿用的 1.0 配置。普通天赋按作者截图和 GGG 1.0.0 节点整理，顺序、少孔方案和试搜门槛为攻略建议。市集链接使用国服赛季及词条数据生成，换季需复核分类、词条和搜索条件。没有锁定卖家或价格。
 
 非官方玩家攻略。游戏原画与图标版权归 Grinding Gear Games 所有。

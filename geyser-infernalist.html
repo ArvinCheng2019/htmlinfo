@@ -142,17 +142,34 @@ footer p{margin-top:10px}
  .steps{grid-template-columns:1fr}.skill{gap:14px}.gems span{font-size:14px;padding:4px 8px}
  .filter button{font-size:13px;padding:6px 10px}.map{overflow:auto}.map svg{min-width:680px}
 }
+.switch{margin:36px 0 46px}
+.switch .duo{grid-template-columns:1.1fr 1fr}
+.switch .box:first-child{background:linear-gradient(120deg,#162d38,#111b27);border-color:#335664}
+.switch h3{font-size:21px}
+.switch .check{flex-wrap:nowrap;margin-top:10px;color:var(--ink);font-size:15px}
+.switch input:checked+span{color:var(--ice)}
+.switch a,.route71 a{white-space:nowrap}
+.route71{padding:19px 22px;border-left:3px solid var(--ice);background:#101e29;margin-bottom:22px}
+.route71 h3{margin:0 0 9px}
+.route71 p+p,.route71 .row,details p+p{margin-top:10px}
+.equipment .worn{color:var(--gold);display:block;margin-top:6px}
+#wasp,#calculator,#changes{scroll-margin-top:10px}
+@media(max-width:800px){
+ .switch .duo{grid-template-columns:1fr}
+ .route71{padding:14px}
+ nav .wrap{gap:14px}
+}
 </style>
 </head>
 <body id="top">
 <nav><div class="wrap">
-<a href="./index.html">‹ 开荒手册</a><a href="#gear">装备市集</a><a href="#skills">技能连线</a><a href="#tree">天赋树</a><a href="#trial">实战检查</a>
+<a href="./index.html">‹ 开荒手册</a><a href="#switch71">71 级转型</a><a href="#wasp">抓毒蜂</a><a href="#gear">装备市集</a><a href="#skills">技能连线</a><a href="#tree">天赋树</a><a href="#trial">实战检查</a>
 </div></nav>
 <header class="hero"><div class="wrap intro">
 <div class="kicker">流放之路 2　 /　 女巫 · 驱炎使</div>
 <h1>喷泉狱火 <i>2.0</i></h1>
 <p>移动消耗亡灵，喝药触发间歇冰泉，再用霜焰和法杖连续释放元素解放。从瓦尔军卫转型，先把回充和复活跑通。</p>
-<div class="actions"><a class="btn main" href="#gear">按部位找装备　↓</a><a class="btn" href="#skills">查宝石顺序</a><a class="btn" href="#tree">逐点看天赋</a></div>
+<div class="actions"><a class="btn main" href="#wasp">去飞沙沼泽抓毒蜂　↓</a><a class="btn" href="#skills">按现有孔配宝石</a><a class="btn" href="#changes">看作者补充</a></div>
 </div></header>
 <main class="wrap">
 <div class="flow">
@@ -161,24 +178,66 @@ footer p{margin-top:10px}
 <div><img src="data:image/webp;base64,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" alt=""><b>拾取 · 饕餮复活</b><small>靠近残片再按键</small></div>
 <div><img src="data:image/webp;base64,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" alt=""><b>喝药 · 间歇冰泉</b><small>点燃后双重解放</small></div>
 </div>
+<section class="switch" id="switch71">
+<div class="heading"><span class="num">71</span><h2>从瓦尔军卫开始试转</h2></div>
+<div class="duo">
+<article class="box">
+<span class="slot">已备好试装　 /　 暂不花神圣石</span>
+<h3>下一步，另抓一只血匪毒蜂</h3>
+<p>原军卫留着刷图。先用 <b>163 精魂权杖＋苍空真实之卫</b> 测试喝药、出泉和复活。没有触发杖时只能测试手套这一路元素解放。</p>
+<p>换装后把 <b>5 级冰泉、9 级霜焰、15 级降解</b> 展开。上次试装时三组插孔都是空的，先装好下方六颗辅助。</p>
+<p><a href="#gear">核对两套装备</a>　<a href="#calculator">算精魂和抗性</a>　<a href="#respec">先挪哪 6 点</a></p>
+</article>
+<article class="box">
+<div class="bar"><h3>试跑清单</h3><span class="ice" id="trialCount"></span></div>
+<label class="check"><input type="checkbox" data-task="wasp"><span>抓到「灵体：血匪毒蜂」，保留军卫宝石</span></label>
+<label class="check"><input type="checkbox" data-task="supports"><span>给涉灵、蓝焰护腕、罪罚拖绳各装两颗辅助</span></label>
+<label class="check"><input type="checkbox" data-task="reserve"><span>开齐三个常驻技能，单独准备低级爆灵术</span></label>
+<label class="check"><input type="checkbox" data-task="revive"><span>人形能连续消耗毒蜂、拾取残片并手动复活</span></label>
+<label class="check"><input type="checkbox" data-task="boss"><span>无小怪的首领战中，药瓶能回充，蓝和血都稳定</span></label>
+<small>按实测结果勾选。卡在哪一步就看 <a href="#trial">对应排查</a>。</small>
+</article>
+</div>
+</section>
+<section id="wasp">
+<div class="heading"><span class="num">Ⅲ</span><h2>血匪毒蜂在哪里抓？</h2></div>
+<div class="route71">
+<h3>第三章　→　飞沙沼泽　→　血匪毒蜂</h3>
+<p>传送到第三章开头的 <a href="https://poe2db.tw/cn/Sandswept_Marsh">飞沙沼泽</a>（区域等级 33）。它连接阿杜拉的商队和金字塔营地，开过传送点可直接去。另一个出没区域是 <a href="https://poe2db.tw/cn/The_Ziggurat_Refuge">金字塔避难所</a>。</p>
+</div>
+<div class="grid">
+<article class="box"><span class="slot">01　先保住尸体</span><h3>暂时换回末日套靴</h3><p>另刻一颗 <a href="https://poe2db.tw/cn/Bind_Spectre">束缚灵体</a>。抓怪时先脱涉灵，暂停爆灵术等会消耗灵柩的技能，免得走过去就把目标消耗掉。</p></article>
+<article class="box"><span class="slot">02　看名字和动作</span><h3>找冲过来的小飞蜂</h3><p>留意血匪女皇附近的蜂群。毒蜂飞得快，会突进贴身攻击。击杀后选中名为 <b>血匪毒蜂</b> 的灵柩使用束缚灵体，跳过血匪女皇。</p></article>
+<article class="box"><span class="slot">03　抓一次就够</span><h3>确认「灵体：血匪毒蜂」</h3><p>换回涉灵，在技能面板调数量。插收割精华、召唤生物专精。先试 4 只，开不下就减少，按单只实际保留计算。</p></article>
+</div>
+<p class="note"><b>为什么用毒蜂？</b>　<a href="https://poe2db.tw/cn/Bloodthief_Wasp">图鉴</a>列出快速移动、飞行、基础攻击和突进。选它是为了让可复活的亡灵跟上角色，供降解和爆灵术消耗。它没有自爆技能。药剂回充靠狼吞虎咽，复活靠<a href="https://poe2db.tw/cn/Grim_Feast">饕餮飨宴</a>收集的残片。</p>
+</section>
 <section id="gear">
 <div class="bar"><div class="heading"><span class="num">01</span><h2>装备与市集</h2></div><span class="ice" id="progress"></span></div>
-<p class="lead"><b>71 级先留军卫刷图。</b> 先查触发法杖、蓝焰护腕和罪罚拖绳的总价，再挑降解鞋与两瓶药。核心凑齐、补得回三抗，再退召唤伤害点。已有 127 精魂权杖先留着试。</p>
-<details><summary>对照 71 级实装，算换装后的抗性和精魂</summary>
-<p>上次分享 · 异界 T2　生命 1,495　护盾 1,782　魔力 961　精魂 227　力 64 / 敏 50 / 智 169　火 71 / 冰 74 / 电 74 / 混沌 20。</p>
+<p class="lead">同一份 71 级分享先显示喷泉试装，复查时已换回军卫。下面按两次装备记录对照。总览与装备栏未同步，进图前按 C 核实抗性，按 G 核实保留。</p>
 <div class="duo">
-<div><h3>换下四件后还缺多少抗性？</h3>
-<p>卸下末日 套靴（火 18）、嵌合 护绳（冰 26）、颅祭 魂掌（火 19、冰 18、智 18）和苍空真实之卫（火 20、电 30、智 19、魔力 103），暂剩火 14 / 冰 30 / 电 44，智慧约 132。</p>
-<p>填入四件新装和其他部位改动带来的净增量。预填仅算一双示例蓝焰护腕。</p>
-<div class="calc"><label>加火抗 %<input id="fire" type="number" value="24"></label><label>加冰抗 %<input id="cold" type="number" value="21"></label><label>加电抗 %<input id="light" type="number" value="0"></label></div>
+<article class="box"><span class="slot">军卫刷图　 /　 保留整套</span><h3>换回去时照此核对</h3>
+<p>颅祭之曲（127 精魂）、颅祭魂掌、嵌合护绳、末日套靴、左手风暴灵指和 21% 立即回复的旧红药。</p>
+<p>两套共用冲锋救赎者、种裔守卫者、术痕颈饰、右手灾祸之旋和苍空真实之卫。保留旧灵体和辅助，先别卖旧装。</p></article>
+<article class="box"><span class="slot">喷泉试装　 /　 263 精魂</span><h3>先用已买到的装备</h3>
+<p>灾变之术（163 精魂）、蓝焰护腕、罪罚拖绳、涉灵、左手颅祭灵环、整瓶瞬回红药。蓝药暂用原来的终极魔力药剂，检查融冰咒符是否放在有效格。</p>
+<p>先试循环，再比较更高等级的冰泉和霜焰。乌崔德圣杯与触发杖留到预算够时再买。</p></article>
+</div>
+<p class="note"><b>蛇牙 织术者先留仓库。</b> 这根决斗法杖有 25% 法术伤害总增、火焰法术 +1，但缺少「消耗点燃时触发元素解放」。它也无法给冰霜法术间歇冰泉加等级。以后换触发杖要保留权杖、卸下法器。</p>
+<details id="calculator" open><summary>换杖前算三抗，开毒蜂前算精魂</summary>
+<div class="duo">
+<div><h3>卸下苍空真实之卫</h3>
+<p>填写穿好喷泉试装、仍戴法器时括号内的总抗性，含超出上限的部分。仅扣除法器的火 20、电 30，按新杖无抗性计算。另会失去 19 智慧、103 魔力词条及 109 点装备护盾。</p>
+<div class="calc"><label>总火抗 %<input id="fire" type="number" placeholder="实测"></label><label>总冰抗 %<input id="cold" type="number" placeholder="实测"></label><label>总电抗 %<input id="light" type="number" placeholder="实测"></label></div>
 <output id="res"></output></div>
 <div><h3>先算能开几只血匪毒蜂</h3>
 <p>替代牺牲 60、饕餮飨宴 30、死亡施放 30，基础合计 120。先关旧军卫、神射手、焚焰使和大法师，装好辅助后，把所有非毒蜂保留合计填在中间。单只保留看自己面板。</p>
-<div class="calc"><label>总精魂<input id="pool" type="number" min="0" value="227"></label><label>其他保留<input id="fixed" type="number" min="0" value="120"></label><label>每只保留<input id="cost" type="number" min="1" placeholder="实测"></label></div>
-<output id="count"></output><p>作者图上开了 6 只。先从少量开始，能持续回充、复活再加。换 160 精魂权杖且其余不变，总量约 260。</p></div>
+<div class="calc"><label>总精魂<input id="pool" type="number" min="0" value="263"></label><label>其他保留<input id="fixed" type="number" min="0" value="120"></label><label>每只保留<input id="cost" type="number" min="1" placeholder="实测"></label></div>
+<output id="count"></output><p>例如单只 29，剩余 143 可开 4 只，余 27。图鉴数字仅供试算，不用照抄作者的 6 只。</p></div>
 </div></details>
 <div class="bar"><div class="row filter" id="gearFilter" aria-label="按部位筛选"></div><button id="copyAll">复制未备齐清单</button></div>
-<p class="muted">国服 · 瓦尔克拉斯征服者　点「搜候选」带入「市集条件」，不限定价格和需求等级。右列用于人工挑选，数值是试搜起点。勾选只记录备装进度。</p>
+<p class="muted">国服 · 瓦尔克拉斯征服者　点「搜候选」带入「市集条件」，自行核对价格和穿戴要求。金色小字是试装记录，勾选按部位保存，黄鞋与涉灵二选一。</p>
+<button id="useGear">勾上试装已备的 8 项</button>
 <div id="items"></div>
 <details><summary>市集没货或价格过高时，哪些可以放宽？</summary>
 <p>先取消魔力、移速或第二条抗性，保留触发词条。蓝焰护腕、涉灵也有符文师匠底子，按名字搜后检查实际需求。切换赛季或链接失效时，用「复制条件」把名称与词条分开填进<a href="https://poe.game.qq.com/trade2" target="_blank" rel="noopener">国服市集</a>，也可直接把整份清单发给我查价。</p>
@@ -187,12 +246,13 @@ footer p{margin-top:10px}
 </details>
 </section><section id="skills">
 <div class="heading"><span class="num">02</span><h2>技能与辅助宝石</h2></div>
-<p class="lead">先看技能来自哪件装备，再按编号插。默认展示作者完整连法。<b>四孔模式</b>按每个技能最多四个可用插槽取舍，旧魔侍开过的孔不算在新技能上。</p>
+<p class="lead">默认看 71 级试跑。先装三组装备赠技，再刻精魂技能。新刻技能按建议起步孔数显示，旧魔侍的孔不会转移。军卫或猎犬上的召唤生物专精可以拆一颗给毒蜂。</p>
 <div class="note"><strong>元素解放要分两处看。</strong> 手套自带「霜焰」，第 1 孔插「元素解放」辅助。法杖词条另给一个同名主动技能，展开它再插法伤辅助。只买其中一件会缺一段输出。</div>
 <div class="bar">
-<div class="row filter" id="holes"><button aria-pressed="true" data-limit="5">完整连法</button><button aria-pressed="false" data-limit="4">我有四孔</button><button aria-pressed="false" data-limit="2">只看前两孔</button></div>
+<div class="row filter" id="holes"><button aria-pressed="true" data-limit="0">71 级试跑</button><button aria-pressed="false" data-limit="5">原版完整连法</button><button aria-pressed="false" data-limit="4">我有四孔</button><button aria-pressed="false" data-limit="2">只看前两孔</button></div>
 <button id="copySkills">复制当前连法</button></div>
 <div id="links"></div>
+<p class="note"><b>先准备两颗狼吞虎咽。</b> 鞋子和死亡施放各一颗。原有 13 级爆灵术耗蓝 48，另刻最低可刻等级的放进死亡施放。只有两孔时先放爆灵术和狼吞虎咽，第三孔再加赤炼。需要处理断召时看<a href="#changes">作者追加连法</a>。</p>
 <details><summary>按什么顺序升级？同一颗宝石要几份？</summary>
 <ol>
 <li>先刻出替代牺牲、饕餮飨宴、召唤生物死亡时施放、束缚灵体和最低可刻等级的爆灵术。替代牺牲需要 14 级精魂宝石，先确认能用。爆灵术只负责消耗，别跟着主输出升。</li>
@@ -214,10 +274,17 @@ footer p{margin-top:10px}
 <h3 id="nodeTitle" class="gold"></h3><p id="effect"></p><p id="path" class="ice"></p><p id="why"></p>
 <small>蓝色已点 · 金色大点 · 白色当前点<br>点图或拖动进度条，手机可横滑看图。</small>
 </div></div>
-<div class="note"><b>71 级退点建议</b>　先保留军卫和旧装备，备齐后按 1–31 拿残片，再走到 57 补回充、灵柩与触发。第 58–66 点加元素伤，后面缺回充可先沿右路去细细品味。没插珠宝的末端孔可晚拿。</div>
+<div class="route71" id="respec">
+<h3>71 级试跑只考虑挪 6 点</h3>
+<p><b>先试再退。</b> 抓到毒蜂、配好技能后，若残片不足，先用闲置点。仍不够才从军卫分支末端往回退。保留猎犬、科塔席家臣、复活速度、保留效能、护盾与抗性。</p>
+<p><b>可退 4＋1＋1。</b> 从「悉听遵命」往回退，依次为大点、指令伤害、两个召唤伤害小点，到属性点就停。再退「鼓舞先导」和另一条召唤分支末端的范围与冷却大点（Growing Swarm）。每一步核对游戏连线，别切断其他天赋。</p>
+<p><b>从图中第 9 点接入。</b> 试装树已有这个属性点。第 10、11 点补属性，12 拿残片拾取距离，13、14 拿残片效果，15 拿强化残片。图中亮线表示攻略顺序，不代表角色已点满前面各支。</p>
+<div class="row"><button data-jump="9">定位第 9 点</button><button data-jump="15">看强化残片</button><button data-jump="31">后续残片吸引</button></div>
+<p>能持续复活再逐步转法伤，最后才试心灵升华和异能魔力。军卫仍是主力时保留原树。</p>
+</div>
 <details><summary>看分支清单、选点理由与两个高风险大点</summary>
 <ol id="branches"></ol>
-<p>差约 5 精魂时，可从图中第 73 点附近的触发分支接到第 75 点旁的「高效铭文」（元技能保留效能提高 20%），30 保留约降到 25。此为图外选点，按游戏连线核实。兄弟会誓约已涂油时不重复投入。</p>
+<p>差约 5 精魂时，沿第 73–75 点的触发分支，可从第 75 点接到「高效铭文」（元技能保留效能提高 20%），30 保留约降到 25。此为图外选点，按游戏连线核实。兄弟会誓约已涂油时不重复投入。</p>
 </details>
 <h3 style="margin-top:28px">驱炎使升华　<small>每次 2 点，独立于普通天赋</small></h3>
 <div class="steps">
@@ -226,29 +293,45 @@ footer p{margin-top:10px}
 <article class="box"><small class="gold">第 3 次 · 防御</small><h3>生命 → 重塑身躯</h3><p>部分物理、冰霜和闪电伤转为火伤承受。先补火抗，别带着换装缺口硬扛。</p></article>
 <article class="box"><small class="gold">第 4 次 · 接上一步</small><h3>生命 → 贝达特的意志</h3><p>保留 33% 生命，每 25 最大生命增加 1 精魂。先看剩余生命能否负担赤炼和变身。</p></article>
 </div>
-<p class="muted">若仍用炽焰猎犬和科塔席家臣，等新装备与宝石备齐再改。退猎犬前先确认失去它后仍能生存。</p>
+<p class="muted">试装时仍用炽焰猎犬和科塔席家臣，等新装备与宝石备齐再改。退猎犬前先确认失去它后仍能生存。</p>
 </section>
 <section id="trial">
 <div class="heading"><span class="num">04</span><h2>进图怎么按</h2></div>
 <div class="grid">
 <article class="box"><span class="slot">01　开常驻</span><h3>先用人形走几步</h3><p>开启替代牺牲、饕餮飨宴、死亡施放和毒蜂。把饕餮复活放到 Q，红蓝药放 1、2。移动让降解消耗毒蜂，查看药瓶充能。</p></article>
-<article class="box"><span class="slot">02　复活与喝药</span><h3>贴近残片，按 Q 复活</h3><p>储量足够再按。对着怪群移动并手动用药，确认腰带喷泉出现。观察点燃、霜焰和法杖解放，别站在远处等毒蜂自己回来。</p></article>
-<article class="box"><span class="slot">03　再加负担</span><h3>测一只黄怪，再打首领</h3><p>先去低阶无危险词缀地图。没有小怪补充时仍能循环，再开走火入魔，空格设为仅翻滚。最后单独测试大法师。</p></article>
+<article class="box"><span class="slot">02　复活与喝药</span><h3>贴近残片，按 Q 复活</h3><p>储量足够再按。对着怪群移动并手动用药，确认腰带出泉、点燃后触发霜焰。等换上触发杖再查第二次元素解放。</p></article>
+<article class="box"><span class="slot">03　再加负担</span><h3>测一只黄怪，再打首领</h3><p>先去低阶无危险词缀地图。没有小怪补充时仍能循环，才考虑改升华并开走火入魔，空格设为仅翻滚。最后单独测试大法师。</p></article>
 </div>
 <details open><summary>按症状排查</summary>
 <ol>
 <li><b>药瓶见底</b>　看鞋是否有降解，替代牺牲是否开启，狼吞虎咽是否分别在两处。每消耗一具灵柩可为两瓶药各加 10 充能，先减少空按药瓶。</li>
-<li><b>毒蜂不回来</b>　靠近残片、检查饕餮储量和残片天赋。若卡住，可先在武器组 II 关掉灵体，确认主组 I 可用后连续按两次 X 刷新。</li>
+<li><b>毒蜂不回来</b>　先放慢移动、靠近残片，检查饕餮储量和残片天赋。若卡住，可在武器组 II 关掉灵体，确认主组 I 可用后连续按两次 X 刷新。反复断召再看下方补充。</li>
 <li><b>有冰泉，黄怪仍刮痧</b>　检查冰泉内的苦寒之意、霜焰里的元素解放辅助、法杖触发后缀。没施加曝露就换穿透，再查魔力是否长期偏低。</li>
 <li><b>一变身就掉血或断蓝</b>　先关变身、大法师，查看赤炼消耗和圣杯代价。分开测试两个蓝量大点，保留回退装备。</li>
-<li><b>仍卡顿或看不清地面</b>　确认死亡施放里只有低级爆灵术，旧焚焰使和军卫已关。用同阶地图比较延迟、帧率和首领耗时。2.0 仍会频繁爆炸，无法保证不卡。</li>
+<li><b>仍卡顿或看不清地面</b>　确认死亡施放已用低级爆灵术替换苦涩死亡，旧焚焰使和军卫已关。用同阶地图比较延迟、帧率和首领耗时。2.0 仍会频繁爆炸，无法保证不卡。</li>
 </ol></details>
+</section>
+<section id="changes">
+<div class="heading"><span class="num">05</span><h2>作者补充 · 跑太快时断召怎么办</h2></div>
+<p class="lead">作者在 2.0 末尾补充，召唤物在角色的在场范围外死亡时不产生残片。先缩短移动距离，让毒蜂跟上，确认是否恢复供给。仍经常断召，再考虑以下改法。</p>
+<div class="duo">
+<article class="box"><span class="slot">断召时再用　 /　 要符文结界</span>
+<h3>加入主动法术「永恒行军」</h3>
+<p>可手动施放。要自动触发，死亡施放五孔改为 <b>低级爆灵术 → 赤炼 → 狼吞虎咽 → 灵柩留存 → 永恒行军</b>。撤下多重范围施法。首尾两颗都是主动技能。</p>
+<p>单只所需结界约为毒蜂生命除以技能面板的复活倍率，结果向上取整。作者用 1,245 生命、24 倍举例，复活一只需要 52 点。按自己的面板复算，结界还要能回充。别拿能量护盾当符文结界。</p>
+<p class="muted">文末连法写作「永恒大军」，截图技能为「永恒行军」。基础爆灵术方案无需为它额外做装。</p></article>
+<article class="box"><span class="slot">有触发杖后　 /　 可选输出调整</span>
+<h3>法杖元素解放改第 4 孔</h3>
+<p>把强力曝露或元素穿透换成 <b>仲裁官的点燃</b>。被辅助技能点燃敌人时获得元素执政官。非瞬发攻击会移除该增益，作者还建议后期考虑项链涂油「主宰」。</p>
+<p>手动施放 <b>元素要害</b>。五孔参考为诅咒之地 → 开疆 → 赤炼 → 效能 II → 持续时间延长 II。已有 14 级元素要害可留用，先看赤炼耗血，再考虑开孔。</p>
+<p class="muted">这套调整独立于永恒行军。没有触发杖时先保留手套霜焰的元素解放辅助。</p></article>
+</div>
 </section>
 <footer>
 <div class="bar"><strong>资料与版本　·　2026.12.17</strong><a href="#top">回到顶部 ↑</a></div>
-<p>依据 <a href="https://docs.qq.com/doc/DSENZTGd6UGRxZVdV">SAKURABANG 腾讯文档</a>「喷泉狱火不卡顿 2.0」及前段沿用配置整理。<a href="https://www.bilibili.com/video/BV1MxmSzxEFu/">演示视频</a>与修订文档冲突时以文档为准。2.0 是打法版本，游戏数据按 1.0 对照。旧版苦涩死亡的符文结界要求不套用到这套爆灵术。</p>
+<p>依据 <a href="https://docs.qq.com/doc/DSENZTGd6UGRxZVdV">SAKURABANG 腾讯文档</a>「喷泉狱火不卡顿 2.0」及前段沿用配置整理。<a href="https://www.bilibili.com/video/BV1MxmSzxEFu/">演示视频</a>与修订文档冲突时以文档为准。2.0 是打法版本，游戏数据按 1.0 对照。基础爆灵术不用为苦涩死亡堆结界，追加的永恒行军另算。</p>
 <p><a href="https://github.com/grindinggear/poe2-skilltree-export/tree/1.0.0">GGG 天赋数据</a>　<a href="https://poe2db.tw/cn/Infernalist">驱炎使</a>　<a href="https://poe2db.tw/cn/Blueflame_Bracers">蓝焰护腕</a>　<a href="https://poe2db.tw/cn/Keelhaul">罪罚拖绳</a>　<a href="https://poe2db.tw/cn/Elemental_Discharge">元素解放</a>　<a href="https://poe2db.tw/cn/Gorge">狼吞虎咽</a>　<a href="./infernalist.html">军卫开荒</a>　<a href="./one-click-minions.html">一键亡灵球</a></p>
-<p>筛选下限、四孔取舍和分段顺序是转型建议。71 级面板为历史快照，成交与实战以客户端为准。进度仅保存在本机浏览器。离线文件联网后可使用市集和外部资料。游戏原画与图标 © Grinding Gear Games。</p>
+<p>筛选下限、四孔取舍和分段顺序是转型建议。71 级记录分军卫与喷泉试装两套，成交与实战以客户端为准。进度仅保存在本机浏览器。离线文件联网后可使用市集和外部资料。游戏原画与图标 © Grinding Gear Games。</p>
 </footer>
 </main>
 <div role="status" id="toast" hidden></div>
@@ -269,14 +352,14 @@ const gear = [
     ["腰带","罪罚拖绳","罪罚拖绳 · 亚麻腰带","认准「使用药剂时触发地泉技能」，再看间歇冰泉等级，作者示例 18 级。同价选生命和魔力药剂每秒充能高的，优先各 2，确认咒符位。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLFytZRVcrlVQWpCpZKSXmpSjpKKVl5pSkFoEkYmtjkbjVtTpKeYm5IIXP9656vnfWs-5pz3dvVtKBaX-ya9bLXbtftG54umOZUi0AUNslNYAAAAA"],
     ["鞋子","降解黄鞋","鞋子 · 获得技能：降解 · 移动速度 ≥25%","作者提醒，打过符文的鞋可能已失去降解。先确认技能仍在，优先 30% 移速、生命 ≥90、魔力 ≥60，补一条 ≥25% 缺口抗性。没货先去移速。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACm2PzQqDMBCE32XOQSQ22OZVikjUtQSikfyUSsi7F-slBee0w_ANswk-qBA9ZILdgrYrJDyN0anBEDL75R7ymRD2jSCh1gkMszaB3BnoCRL02YwedagOoG8eN1GL-s45GN7KRIJMmWHS_iieIGdlPGV2SXMuatE0rWgLGoteIbm4aOlyVyw6l_aFL85RBXpZt_89rNxio6sGa4NHPvQFKVHMWxgBAAA"],
     ["生命药剂","终极生命药剂","终极生命药剂 · 立即回复","找整瓶即时，即使回复量降低 50%。别选只立即回复部分的词条。再挑充能消耗降低 ≥20%，作者示例 27%。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACk2NQQrCMBQF7_LWQbC1gv8qUiQ2vxAIbWlSUUIWutKFC8G1HsEDiMep9RgSdeF65s3zsE66zoI86sbpugLBctG1cmkYQXy4Bc093KZhEGSlIFBq47j9Aq1A4HVjdKHdKA4W4yyZztI0SyYQWEnTMcgHAaVtDCtQKY3lkIf8rxWN38tw3z8v2-F87U-P1_HWH3YIb_B7JSytAAAA"],
-    ["魔力药剂","乌崔德圣杯","乌崔德圣杯 · 非凡魔力药剂","用魔力溢出提高纵火之契收益。留意药效期间每秒损失生命。旧蓝药留作人形试机，无法代替溢出。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLFytZRVcrlVQWpCpZKSXmpSjpKKVl5pSkFoEkYmtjkbjVtTpKeYm5IIVPdvY83TLl6b7tT-csfjZ3vZIOzISXc-c9bV_4cu2Up12zX_Suf9rZpFQLAEFmcFqJAAAA"],
-    ["副手","高精魂权杖","短杖（权杖）· 装备总精魂 ≥160","颅祭之曲 127 先试用。升级时先看面板精魂，再找魔力 ≥70、智慧或力量 ≥20。底子灵活，召唤等级靠后。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWNwQoCMRBD_yXnInrx0F-RRWodZWC3HTtTZFn670v1Ug_mlPBCskEtWFX4DVmMc4KHUqwl3GZCcx-u8JcNtgrBI6Q7HB48G5UOpjYN8Vu7DnmwMRg9c1l_3t4UJKeDRhIrhNaaA70qy0LJ_gypcGHrbuEEfzofW9cOEGvZg84AAAA"],
-    ["戒指","先换左戒","戒指 · 魔力 ≥80 · 火抗 ≥25% · 电抗 ≥25%","先替风暴灵指。原有全抗 5、冰抗 20、力 10、敏 6，换下要扣回。若缺冰抗，改掉电抗筛选。后期再追百分比魔力。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACo2QzQqDMBCE32XOoajxp-RVikiarBJIVZJYKpJ3L6kXS3twT7sM-w0zG3yQYfEQG6Y5mGmEgCe1OHm3hMg-uoe4bQjrTBCQowZDb2wgtwtGQ4BeszXKhEt66PKsyvKsKnkJhqe0CyWHhxkhrllk0MYnAw3RS-spsr8UzpuiKsqibH4oRXWaktdNzpuan6W0sT3k23N3h_uwKhlomNz6VZ9Uiryf3HpxZhwQ07wBPxXxWmgBAAA"],
+    ["魔力药剂","乌崔德圣杯","乌崔德圣杯 · 非凡魔力药剂","用魔力溢出提高纵火之契收益。没有符文结界时，药效期间每秒损失 5% 生命。旧蓝药留作人形试机，无法代替溢出。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLFytZRVcrlVQWpCpZKSXmpSjpKKVl5pSkFoEkYmtjkbjVtTpKeYm5IIVPdvY83TLl6b7tT-csfjZ3vZIOzISXc-c9bV_4cu2Up12zX_Suf9rZpFQLAEFmcFqJAAAA"],
+    ["副手","高精魂权杖","短杖（权杖）· 装备总精魂 ≥160","已备灾变之术，先不换。后续保住面板精魂，再找魔力 ≥70、智慧或力量 ≥20。底子灵活，召唤等级靠后。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWNwQoCMRBD_yXnInrx0F-RRWodZWC3HTtTZFn670v1Ug_mlPBCskEtWFX4DVmMc4KHUqwl3GZCcx-u8JcNtgrBI6Q7HB48G5UOpjYN8Vu7DnmwMRg9c1l_3t4UJKeDRhIrhNaaA70qy0LJ_gypcGHrbuEEfzofW9cOEGvZg84AAAA"],
+    ["戒指","左戒备选","戒指 · 魔力 ≥80 · 火抗 ≥25% · 电抗 ≥25%","已用颅祭灵环替换风暴灵指。此链接只用于以后补电抗，换前核对冰抗、力敏和魔力，别直接照最低值买。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACo2QzQqDMBCE32XOoajxp-RVikiarBJIVZJYKpJ3L6kXS3twT7sM-w0zG3yQYfEQG6Y5mGmEgCe1OHm3hMg-uoe4bQjrTBCQowZDb2wgtwtGQ4BeszXKhEt66PKsyvKsKnkJhqe0CyWHhxkhrllk0MYnAw3RS-spsr8UzpuiKsqibH4oRXWaktdNzpuan6W0sT3k23N3h_uwKhlomNz6VZ9Uiryf3HpxZhwQ07wBPxXxWmgBAAA"],
     ["戒指二","保留灾祸之旋","戒指 · 魔力 ≥120 · 冰抗 ≥30% · 电抗 ≥25%","现有魔力 133、冰 33、电 29、混沌 12、魔力再生率 48%。新戒要补回缺口再换。施法速度排在后面。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACo2QwQqDMBBE_2XOQZIYK82vFJE0bksgVUliqUj-vVgvFnvonnYZ9g0zC2IyaYrQC4YxuaGHRiQ7BXP1hMw-eoS-LEjzSNAwfQeGm_OJwia4Dhr0Gr2zLhXrQyt4xQWvVKnA8DR-otXh4XpoIXlm6FxcHTrom_GRMvuJUVJyLuuzPGLK_yniVIuyPpWqPlBk9YPS5GYXcAve7u7dak2i-xDmr_6MtRTjEOYiuP6OvM4bXUCqVmkBAAA"],
     ["头盔","护盾头盔","头盔 · 能量护盾 ≥220 · 魔力 ≥80","目标是护盾与魔力之和超过 300。也可改成 260 盾配 50 蓝。后缀找智慧 ≥20 或缺口抗性 ≥25%。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWOwQqDMBBE_2XOQaJVKPmVIpLq2gaSaJNNqUj-vVih2EPntMOw82ZFZM0pQq2YZjaTh0KkPgV9tYQsPnmEuqzgZSYoaD9AYDSWKeyBGaBAr9ma3nCxPXSlbGQpm_pUQ-CpbaKN4IyHOsssMJi4AQaoUdtIuc3toXNndQd_OHvNdJvC8jNZBzelUNzJOmLknAXokczsyPOfHorfSVUl86Y3ITRvxA4BAAA"],
     ["胸甲","高盾胸甲","胸甲 · 能量护盾 ≥450","先看实际护盾，后缀补两条 ≥25% 抗性或智慧 ≥20。预算充足再升 600 盾。缺抗先放宽盾值。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnVNuw7CMBD7F88RYoAlv4IqFMJBIzUPcpehiu7fUcuSDniwbNmyO1icNIbtyEVCTrBg8q26x0JQs-cMe-uQtRAsXHrC4BUWoboFk06D_dXugx-kd0LvXNfDm6sxt3ryM7FAVQ3o00KJlOTPDO0cQ4K9XM-64QtSvRDPyAAAAA"],
     ["项链","全法术项链","项链 · 所有法术技能等级 ≥1 · 魔力 ≥60","再找精魂、法伤、抗性或属性。暂留术痕颈饰的火抗 34、力 10、敏 27。缺回蓝涂泉眼，也可考虑御敌药水或无底圣杯。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACm2PzQqDMBCE32XOQZKqpeRVikga1xKIRvJTKpJ3L6kXS93TLMN-M7shRBVTgNzglmjcDIlAOnn1sITMvn6AvG-I60KQUPMAhtHYSH43zAAJei_WaBOrctCLSyNqcas5GF7KJioBk5khRWYYTCj4AXJUNlBm5wzecsHbpm7-IFd-Qulyd-i19-0P-0FqFenp_PrzttKaQnB-rdSULEXkMh-J3mLcIgEAAA"],
-    ["鞋子","涉灵（备选）","涉灵 · 铁锻胫甲","与降解黄鞋二选一。移动每 1.2 米触发降解，检查力量需求。更缺抗性、移速时优先黄鞋。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLFytZRVcrlVQWpCpZKSXmpSjpKKVl5pSkFoEkYmtjkbjVtTpKeYm5IIXPtnU-b9yqpAPT-HJy48spu180r34-ZZNSLQDoZw7qegAAAA"],
+    ["鞋子","涉灵（试装）","涉灵 · 铁锻胫甲","与降解黄鞋二选一。移动每 1.2 米触发降解，检查力量需求。更缺抗性、移速时优先黄鞋。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLFytZRVcrlVQWpCpZKSXmpSjpKKVl5pSkFoEkYmtjkbjVtTpKeYm5IIXPtnU-b9yqpAPT-HJy48spu180r34-ZZNSLQDoZw7qegAAAA"],
     ["咒符","解除冻结","融冰咒符","冻结会打断移动，先保证能自动解冻，再比较持续时间和每次充能消耗。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLFytZRVcrlVQWpCpZKSXmpSjpKKVl5pSkFoEkYmtjkbjVtTowhS_m9T5t2_B00qTna5Yp1QIAn90NiWoAAAA"],
     ["咒符二","应对晕眩","磐石咒符","第二个咒符位处理晕眩。优先检查触发条件，再挑充能消耗低的。","https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACqtWKi5JLCktVrKqVsovKMnMz1OyUipOTS4tSkzKSVWq1QHLFytZRVcrlVQWpCpZKSXmpSjpKKVl5pSkFoEkYmtjkbjVtTowhc8XT3g-f_PTSZOer1mmVAsADCcht2oAAAA"]
 ];
@@ -458,19 +541,37 @@ async function copy(text) {
     }
 }
 
-// 净增量允许负值。精魂每只消耗须由玩家填入。
+// 按步骤保存试跑结果，避免把装备已购买等同于循环已验证。
+const tasks = [...document.querySelectorAll('[data-task]')];
+function refreshTrialCount() {
+    const done = tasks.filter(task => task.checked).length;
+    byId('trialCount').textContent = done + ' / ' + tasks.length;
+}
+tasks.forEach(task => {
+    const name = 'trial-' + task.dataset.task;
+    task.checked = remember(name) === '1';
+    task.onchange = () => {
+        remember(name, task.checked ? '1' : '0');
+        refreshTrialCount();
+    };
+});
+refreshTrialCount();
+
+// 输入换杖前未封顶的总抗性，扣除法器贡献。每只精魂消耗按实测值计算。
 function calculate() {
     const [fire,cold,light,pool,fixed,cost] = ['fire','cold','light','pool','fixed','cost']
         .map(id => byId(id).valueAsNumber);
-    const res = [14 + fire,30 + cold,44 + light];
+    const res = [fire - 20,cold,light - 30];
     byId('res').textContent = res.every(Number.isFinite)
-        ? '火 / 冰 / 电　' + res.join(' / ') + '%　距 75% 各缺 ' + res.map(n => Math.max(75 - n,0)).join(' / ')
-        : '请填完三项抗性。';
+        ? '换杖后火 / 冰 / 电　' + res.join(' / ') + '%　距 75% 各缺 ' + res.map(n => Math.max(75 - n,0)).join(' / ')
+        : '暂不套用旧面板。请填完三项实测抗性。';
     const left = pool - fixed;
     let result = '请填写有效精魂。';
-    if (pool >= 0 && fixed >= 0) {
+    if ([pool,fixed].every(n => Number.isInteger(n) && n >= 0)) {
         result = left < 0 ? '常驻还差 ' + (-left) + ' 精魂' : '剩余 ' + left + ' 精魂';
-        if (left >= 0 && cost > 0) result += '，最多可开 ' + Math.floor(left / cost) + ' 只毒蜂';
+        if (left >= 0 && Number.isInteger(cost) && cost > 0) {
+            result += '，最多可开 ' + Math.floor(left / cost) + ' 只毒蜂，余 ' + left % cost + ' 精魂';
+        }
     }
     byId('count').textContent = result;
 }
@@ -486,6 +587,24 @@ function refreshChecks() {
 function conditions([slot,title,filter,compare]) {
     return slot + ' · ' + title + '｜' + filter + '｜' + compare;
 }
+// 以实际穿戴过的试装为准，不自动覆盖浏览器里原有的个人勾选。
+const worn = {
+    '手套':'蓝焰护腕 · 霜焰 9 级，火 28 / 冰 25',
+    '腰带':'罪罚拖绳 · 冰泉 5 级，每秒充能红 1.37 / 蓝 1.25',
+    '鞋子':'涉灵 · 降解 15 级，移速 10%，力量 +9',
+    '生命药剂':'整瓶立即回复 460，每次消耗 7 充能',
+    '副手':'灾变之术 · 精魂 163，力量 +33，魔力 +26',
+    '戒指':'左戒颅祭灵环 · 魔力 158，力敏各 +14，火 39 / 冰 49 / 电 11',
+    '戒指二':'右戒灾祸之旋 · 魔力 133，冰 33 / 电 29 / 混沌 12',
+    '咒符':'融冰咒符 · 充能消耗降低 26%'
+};
+byId('useGear').onclick = () => {
+    for (const slot of Object.keys(worn)) {
+        checked.add(slot);
+        remember(slot, '1');
+    }
+    refreshChecks();
+};
 const groups = ['全部','核心六件','补抗与魔力','鞋子与咒符'];
 byId('gearFilter').innerHTML = groups.map((name,i) =>
     '<button aria-pressed="' + (i === 0) + '">' + name + '</button>').join('');
@@ -493,7 +612,7 @@ byId('items').innerHTML = gear.map(([slot,title,filter,compare,url]) => `
     <article class="equipment">
         <div><label class="check"><input type="checkbox" value="${slot}" aria-label="${title}已备">${slot === '鞋子' ? '鞋已备 · 二选一' : '已备 · ' + slot}</label><h3>${title}</h3></div>
         <div><span class="slot">市集条件</span><p><strong>${filter}</strong></p></div>
-        <div><span class="slot gold">挑选顺序</span><p>${compare}</p></div>
+        <div><span class="slot gold">挑选顺序</span><p>${compare}</p>${worn[slot] ? '<small class="worn">试装 · ' + worn[slot] + '</small>' : ''}</div>
         <div class="buttons"><a class="btn" target="_blank" rel="noopener" href="${url}" aria-label="搜候选 · ${title}">搜候选 ↗</a>
         <button aria-label="复制条件 · ${title}">复制条件</button></div>
     </article>`).join('');
@@ -520,20 +639,32 @@ filters.forEach((button,group) => button.onclick = () => {
     });
 });
 
-// 原文只给完整连法。两孔的死亡施放必须留出狼吞虎咽来回充。
+// 三组赠技使用实际孔数，后四组是建议新刻或捕捉的起步配置。
+const trialLinks = {
+    '降解':[4,'涉灵 · 4 孔用 2 孔'],
+    '霜焰':[2,'蓝焰护腕 · 2 孔'],
+    '间歇冰泉':[2,'罪罚拖绳 · 2 孔'],
+    '替代牺牲':[0,'新刻 · 基础 60 精魂'],
+    '饕餮飨宴':[2,'新刻 · 基础 30 精魂'],
+    '召唤生物死亡时施放':[3,'新刻 · 基础 30 精魂'],
+    '血匪毒蜂':[2,'另抓 · 第三章']
+};
+// 0 表示试装，其余数字为每组的插孔上限。复制清单与当前显示保持一致。
 function showSkills(holes) {
     const list = [];
-    byId('links').innerHTML = skills.map(([source,name,icon,slug,gems,tip]) => {
-        const chosen = gems.slice(0,holes);
+    const visible = holes ? skills : Object.keys(trialLinks).map(name => skills.find(skill => skill[1] === name));
+    byId('links').innerHTML = visible.map(([source,name,icon,slug,gems,tip]) => {
+        const [capacity,origin] = holes ? [holes,source] : trialLinks[name];
+        const chosen = gems.slice(0,capacity);
         if (holes === 2 && name === '召唤生物死亡时施放') {
             chosen[1] = gems[2];
             tip = '先保触发与回充，暂用魔力。开第 3 孔再补赤炼，血量不足时不要硬切。';
         }
         const label = slug ? `<a href="https://poe2db.tw/cn/${slug}" target="_blank" rel="noopener">${name}</a>` : name;
         const image = icons[icon] ? `<img src="${icons[icon]}" alt="">` : `<span aria-hidden="true" class="sigil">${icon}</span>`;
-        list.push(source + ' · ' + name + ' → ' + (chosen.join(' / ') || '不插辅助') +
+        list.push(origin + ' · ' + name + ' → ' + (chosen.join(' / ') || '不插辅助') +
             (chosen.includes('强力曝露') ? '（无曝露改元素穿透）' : ''));
-        return `<article class="skill"><div class="row">${image}<div><small>${source}</small><h3>${label}</h3></div></div>
+        return `<article class="skill"><div class="row">${image}<div><small>${origin}</small><h3>${label}</h3></div></div>
             <div><div class="gems">${chosen.map((gem,i) =>
             `<span class="${gem.startsWith('爆灵术') ? 'spell' : ''}"><em>${i+1}</em>${gem}</span>`).join('') || '不插辅助'}</div><p>${tip}</p></div></article>`;
     }).join('');
@@ -541,7 +672,7 @@ function showSkills(holes) {
     document.querySelectorAll('[data-limit]').forEach(b => b.setAttribute('aria-pressed', Number(b.dataset.limit) === holes));
 }
 document.querySelectorAll('[data-limit]').forEach(b => b.onclick = () => showSkills(Number(b.dataset.limit)));
-showSkills(5);
+showSkills(0);
 
 // 标签相对节点偏移，避开相邻支线。每条边只画一次。
 const labels = {
