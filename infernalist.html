@@ -156,6 +156,14 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 }
 #planTodo { font-size:14px }
 #planTodo[hidden] { display:none }
+#guardGear h3{color:var(--gold)}
+#guardGear .trip article{display:flex;flex-direction:column;border-top:2px solid var(--gold)}
+#guardGear .trip p{margin:0 0 14px}
+#guardGear .trip a{margin-top:auto}
+#guardGear .gemline h4{margin-bottom:4px}
+#guardGear .gemline a,#guardGear .trip a{color:var(--mint);font-size:14px}
+#guardGear a:hover{text-decoration:underline}
+@media(max-width:930px){#guardGear .trip{grid-template-columns:1fr}}
 </style></head>
 <body id="top">
 <header><div class="hero wrap">
@@ -166,9 +174,9 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
   <a class="orb-route" href="./one-click-minions.html">一键亡灵球 · 完整启动配置 →</a>
 </div>
 <p>国服驱炎使　·　58 级双魔侍与瓦尔军卫<br>末日 套靴已换。60 级换双药，64 级复查装备，65 级起试跑一键亡灵球。</p>
-<div class="actions"><a class="cta" href="#level">我的下一步　↓</a><a href="#myGems">技能石顺序　↓</a><a href="#myGear">身上装备　↓</a><a class="progress-link" href="#mySwitch">何时转型　↓</a></div>
+<div class="actions"><a class="cta" href="#level">我的下一步　↓</a><a href="#myGems">技能石顺序　↓</a><a href="#myGear">身上装备　↓</a><a href="#guardGear">军卫词缀　↓</a><a class="progress-link" href="#mySwitch">何时转型　↓</a></div>
 </div></header>
-<nav><div class="wrap"><a href="#level">升级</a><a href="#myGems">升石顺序</a><a href="#myGear">实装</a><a href="#mySwitch">转亡灵球</a><a href="#fight">清怪与首领</a><a href="#skills">宝石</a><a href="#tree">天赋树</a><a href="#asc">升华</a><a href="#cn">军卫与国服样本</a><a href="#gear">装备与交易</a><a href="#quest">六章奖励</a><a href="#help">排错</a><a href="#refs">资料</a></div></nav>
+<nav><div class="wrap"><a href="#level">升级</a><a href="#myGems">升石顺序</a><a href="#myGear">实装</a><a href="#mySwitch">转亡灵球</a><a href="#fight">清怪与首领</a><a href="#skills">宝石</a><a href="#tree">天赋树</a><a href="#asc">升华</a><a href="#cn">军卫与样本</a><a href="#guardGear">军卫词缀</a><a href="#gear">装备与交易</a><a href="#quest">六章奖励</a><a href="#help">排错</a><a href="#refs">资料</a></div></nav>
 <main class="wrap">
 <section id="level"><h2><i>01</i>现在该做什么</h2>
 <p class="lead">在游戏里升级后点「升一级」，查看本级和下一级的安排。想提前看后面的路线，点下方等级，再点「58 · 实装」可回到分享时的进度。</p>
@@ -230,7 +238,7 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
     </div>
     <div class="plan-title" id="myGear">
         <small>01 B　/　58 级装备记录</small><h3>鞋已换好，下一次先换药</h3>
-        <a href="#gear">通用市集筛选 ↓</a>
+        <a href="#guardGear">军卫装备升级 ↓</a>　<a href="#gear">通用市集筛选 ↓</a>
     </div>
     <p class="lead">按 12 月 15 日的 WeGame 分享记录，只把后来确认的鞋改为实装。<b>换鞋前</b>生命 1199、能量护盾 1481、魔力 814、精魂 187，力量 49、敏捷 50、智慧 154，火／冰／电抗均显示 75%，混沌抗性 12%。换鞋后的总面板尚未复核。</p>
     <div class="plan-split">
@@ -333,7 +341,7 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 <p>第三章阿扎卡泥沼的<a href="https://poe2db.tw/cn/The_Azak_Bog" target="_blank" rel="noopener">沼泽老妪</a>有 40 级。7 级元素要害和寒霜爆都只能对 39 级及以下的敌人施加减抗。两颗都升到 <b>8 级</b>，再去打她。</p>
 <p class="hint">按敌人等级查两颗宝石，分别看面板。7 级可覆盖至 39 级，8 级至 43 级，11 级至 56 级，15 级至 74 级，17 级至 78 级。</p></div><div class="panel slim"><b>双魔侍手动按键示例</b>　术士代放寒霜爆时，E 可留空。全手动时，鼠标右键火墙，Q 瓦斯之箭，W 烈火牺牲（焚焰使命令），E 寒霜爆，R 元素要害。把爆灵术和猎犬命令放在两个自己顺手的备用键。使用 WASD 移动时，把 W 上的技能移到鼠标侧键。</div></section><section id="skills"><h2><i>03</i>技能与辅助怎么插</h2>
 <p class="lead"><a href="#myGems">先看 58 级升石顺序 ↑</a>　下方「58 级双魔侍」按分享配置给出省蓝调整。每行左边是技能，右边是辅助或交给术士的法术。两孔先装前两颗，第三孔按备注补。点宝石看属性需求和效果，选装技能不用全部开启。</p>
-<div class="quick"><a href="#cn">瓦尔军卫抓哪只？看实机图 ↓</a><a href="#guardLinks">军卫清图和打王换孔 ↓</a><a href="#guardBudget">160 精魂怎么分 ↓</a></div>
+<div class="quick"><a href="#cn">瓦尔军卫抓哪只？看实机图 ↓</a><a href="#guardLinks">军卫清图和打王换孔 ↓</a><a href="#guardBudget">160 精魂怎么分 ↓</a><a href="#guardGear">军卫装备搜什么词缀 ↓</a></div>
 <div class="row tabs" id="setTabs"></div><div id="gemlist" class="panel"></div>
 <div class="pair">
 <article><h3>40 级只有一颗 T3，先给谁？</h3>首领面前总选不到狂灵，先切替罪羔羊 II，装在愤怒狂灵上。已经能稳定引爆，就给最常用的输出召唤物切狂噬 I。主力常死就先用亡命之息。低等工匠石给常驻主力，抓到军卫先试两孔，决定留下再开第三孔。</article>
@@ -485,8 +493,72 @@ dialog{background:#1b1d2b;border:1px solid #685482;color:#dbdbe9;border-radius:1
 <article><small>转型参考　/　63 级</small><h3>猎犬与恶魔术士</h3><p>灵体选混沌狂热者。把尖刺风暴放进恶魔术士，由它施放。角色还带了寒霜爆和元素要害。</p><p>罪孽权杖 150 精魂，召唤等级 +1。项链 +1，胸甲遍洒晨辉另有 100 精魂。用稀有装备凑够自己需要的精魂也可试。</p><a target="_blank" rel="noopener" href="https://poe2db.tw/cn/qq_build?name=xuclownCC">查看 63 级配装 ↗</a></article>
 </div><p class="hint">两份剧情配装取自 <a href="https://poe2db.tw/cn/account" target="_blank" rel="noopener">WeGame 玩家分享库 ↗</a>，与上面的天梯角色分开记录。技能栏能看到装了什么，无法确认所有技能是否同时开启。</p></section>
 
+<section id="guardGear">
+<h2><i>CN</i>瓦尔军卫 · 装备升级词缀</h2>
+<p class="lead">适用「高爆榴弹＋黏油榴弹」的投弹型瓦尔守卫。按 71 级军卫配装对照，先用已有的红玉戒指补抗，再看项链能否从 +1 换到 +2。军卫数量不够时，先算精魂缺口。</p>
+<div class="budget"><div><b>国服市集 · 瓦尔克拉斯征服者</b>　下方链接按需求等级 ≤ 71 试搜，点开后自设预算。筛选值是起点，未限定价格或库存。</div><a href="#guardBudget">精魂分配示例 ↑</a></div>
+<div class="trip">
+    <article>
+        <small>01　/　优先提升伤害</small>
+        <h3>项链 · 术痕 颈饰</h3>
+        <p><b>所有召唤生物技能等级 +2</b>。同价先看敏捷和火焰抗性，再挑精魂或生命上限。</p>
+        <p>旧项链带 27 敏捷、10 力量和 34% 火抗。先算换下后还差多少，避免辅助宝石停用。补不齐就留 +1。</p>
+        <a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWOzQqDMBCE32XOQWpoK82rFJFtXEsg_jQ_okjevUQv9tA57TDsN7PBBwrRQ20Yp2DGAQqedXT0sowk9txDPTeEdWIo0NBCoDM2sDsC00KBl8kabUKRHxpZ3uXlUV1vEgIz2ci5oTcDlEwCrfGZ30J1ZD2nOtUn5FHVnPzp1BT4Pbr1ZzFpzd6Pbi2oj5YDUkoCjj9_IHa2-x5aoKoyZX0BjmPc1goBAAA">搜项链 · 召唤等级 ≥ 2 ↗</a>
+    </article>
+    <article>
+        <small>02　/　缺精魂时优先</small>
+        <h3>权杖 · 颅祭 之曲</h3>
+        <p><b>所有召唤生物技能等级 +2，成品精魂 ≥ 140</b>。市集类型选「短杖」，在装备过滤器填精魂。</p>
+        <p>原杖已有 +2、127 精魂和 40% 在场友军增伤。同等级优先保住友军增伤，再选友军攻速。精魂增加后仍开不出新军卫时，先留原杖。</p>
+        <a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnVP2wqDMAz9l_NcRGUX1l8ZMjrNRqDW2kanSP996GC4h-Up4VyzIIqRIUIv6Lxw56ARqR6CuVtCUhseoa8LZPYEDeMaKDzYCoUPwA00aPKWa5ZsFdzK4lTml_PhWEJhNHagNaFlB10mhYbj6t9AP4yNlKpU7Sw_UbfdvVtrI_TswvzT-EXGdy6LNXkJhJSSQqD-j4Ud7dbGTNDnYiNTP7BvyckfSfQcWL4_FIc8rfMGHs2zvj8BAAA">搜权杖 · +2 和 140 精魂 ↗</a>
+    </article>
+    <article>
+        <small>03　/　已有 +2，最后换</small>
+        <h3>头盔 · 冲锋 救赎者</h3>
+        <p><b>所有召唤生物技能等级 +2</b>。同等级再挑生命上限 ≥ 80、较高能量护盾和缺的抗性。</p>
+        <p>旧头已有 79 生命、17% 冰抗和含符文的 47% 电抗。新头即使总抗够，也要单独核对闪电抗性。</p>
+        <a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWQ0WrDMAxF_-U-m7CGdmX-lVGCFqudQbEzWy4twf8-3PQhY5tedIXQ0ZUWZCUtGXZBnNXHAIvMY0n0IYxqHv0M-75A7zPDgoKDwdmLclob3sGCb7P40WvXBoZ-99q_vB33hx4GV5LCbcPkA2xfDZzPje9gzySZq3lC5szFxW5Ng0YlGVh44tBU4uyzUhj5F3R_-IN6qqeN0fWAYVNv5EjKl5juP_5AaYoldZ8sEytqrQaJv_4hyFUebugGe9zVFt8mlZZ5XQEAAA">搜头盔 · +2 和总元素抗性 ≥ 45% ↗</a>
+    </article>
+</div>
+<div class="panel">
+    <h3>两把权杖怎么选</h3>
+    <p>换上已有的「灾变 之术」，精魂从 127 到 163，多 36，但少了 +2 召唤等级和 40% 在场友军增伤。它另有 11% 在场友军攻速和攻击附加火伤。先别卖原杖。</p>
+    <p><b>下一只还差多少精魂 ＝ 单只保留 − 当前剩余精魂。</b> 例如单只 29、剩余 16，还差 13。若其余保留不变，127 换 140 刚好够。换杖后重新读灵体等级、单只保留与剩余精魂，再用同一首领比较击杀时间。</p>
+    <p class="hint">榴弹由军卫投出。市集优先看「在场的友军造成的伤害提高」和「在场的友军的攻击速度提高」。别为角色自身的法术伤害、施法速度或火焰法术技能等级付溢价。<a href="#guardLinks">看军卫辅助 ↑</a></p>
+</div>
+<h3 class="out">其余部位 · 先补抗性，再补生命与护盾</h3>
+<p class="lead">先在常用武器组确认火、冰、电抗各自达到上限，通常为 75%。市集的「总元素抗性」是三项合计，缺哪一项就加筛那一项。</p>
+<div class="panel">
+    <div class="gemline">
+        <div><h4>戒指 · 先用已有的</h4><a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWPwQqDMBBE_2XOobQnIb9SRLbJKoGY2OwqFcm_F_ViD93LzjIwb3aDKOkssBvypCEnWAi7udArMqo5fIF9btB1YlhQ8jDoQ1QupxE8LCbh2efbuTrNSrHjyCOnXRWWIErJMQwWijPvxDEk2OZeDXyQHehhe4rCta3thXGyu8t9kY6Uh1zWnxfIORbJZb2VkAbUWg0Kv_9ExCUedegD2zzqPl8xF1Y-GQEAAA">总元素抗性 ≥ 70% ↗</a></div>
+        <div><b>颅祭 灵环替换风暴 灵指，保留灾祸 之旋。</b><p>红玉换下蓝玉，装备提供的火抗多 34%、冰抗多 24%、电抗多 6%，另多 4 力量、8 敏捷。另一枚紫晶戒指保留混沌抗性和魔力再生。再升级时优先补单抗、属性和生命。</p></div>
+    </div>
+    <div class="gemline">
+        <div><h4>胸甲 · 保住军卫数量</h4><a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWN3QrCMAyF3-VcD5l6IfRVZEidUQtd2yWpOEbfXTpB5sVyk3ycn8wQtZoFZkZM6mKAgVCf2V49oTSLLjDnGTolgoENNzS4O6_EVehKt8Kv7bLi1dlbpUfk6e-b5SFm3vVPEkUppQHTuFHgX76uwb5hTvvFTGN2aaCgGxFJjp0uKRdgjm3NyI8PbVvqfAC4bC23CQEAAA">精魂 ≥ 30 · 护盾 ≥ 200 ↗</a></div>
+        <div><b>缺一只军卫时搜精魂，数量够就提高成品能量护盾。</b><p>种裔 守卫者已有 192 护盾、21 智慧、30% 火抗和 18% 电抗。精魂够用时去掉精魂条件，改看 300 以上护盾，再补生命或双抗。</p></div>
+    </div>
+    <div class="gemline">
+        <div><h4>法器 · 先保副手抗性</h4><a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnWP0QrCMAxF_-U-F1FQhP6KyIhrJoWunU0qyui_SzeQ-WBeknCTnJsZoqRFYGekSX2KsBDuS6ZbYFSz6AJ7maHviWFB0cFg8EE5r4J3sJiEi0u7NXWalELHgUeOrcosXpRizzB4UijciKOPsMdTNXBeGtDBDhSE67VeN4yV3W36TdmT8j3l988LlMdU8m5IfRHUWg0yP_4cCM-wmKEX7PmwDPOj-KlZ_7PC8rV_OO1riw-wbU1qSgEAAA">护盾 ≥ 150 · 总元素抗性 ≥ 45% ↗</a></div>
+        <div><b>成品能量护盾、火抗、电抗，再看智慧和魔力上限。</b><p>苍空 真实之卫有 109 护盾、20% 火抗、30% 电抗、19 智慧。试用「不洁召唤」前先补回这些缺口，再看军卫继承你的抗性后能否站稳。</p></div>
+    </div>
+    <div class="gemline">
+        <div><h4>手套 · 补智慧</h4><a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnVQ0WrDMAz8l3s2oVsyuvpXRglqrBaDYmeWE1qC_3242UPGNr3oxKG7k1Zopjwr7Io4ZR8DLJSHOdFFGMU8eYX9WJEfE8OCgoPB1UvmtBHewYLvk_jB56Yu9O3r6dR2x0PXwmAhmbk6jD7Avh-KgfNaDRzslUS5mG-VSXl2sdlan2Mm6Vl45FBRYvWaKQz8S7V7-0P1XM67pNsF_W7ewYEy32J6_HgEpTHOqblJXFhRSjFI_PmPgizyTEN32ONLqfUF4EHltV4BAAA">生命 ≥ 80 · 总元素抗性 ≥ 45% ↗</a></div>
+        <div><b>生命上限、缺口抗性，再看智慧和能量护盾。</b><p>颅祭 魂掌有 57 生命、18 智慧。先核对换装后的技能需求。角色攻击附加火焰伤害对军卫没有直接加成。</p></div>
+    </div>
+    <div class="gemline">
+        <div><h4>鞋子 · 保住跑速</h4><a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnVQ0WrDMAz8l3s2oWsaAv6VUYIaq8Xg2Jkll5bgfx9p9pCyTS86cejupAWipEVgF6RZfYqwEB5LpktgVPPiBfZzgT5nhgVFB4OrD8p5I7yDBT_m4EevzbowHI_doWvbvuthcKdQeHWYfIRtD9XAeVkNHOyVgnA1PyqzcHGp2dqgSSkMHHjiuKLM4kUpjvxL9dT9oXqu513S7YJhN-_gSMq3lJ9vj6A8pZKbS0oqqLUaZP76RyDcwysMPWD7j7rWN6-KiKFdAQAA">移速 ≥ 30% · 总元素抗性 ≥ 45% ↗</a></div>
+        <div><b>移动速度提高 30% 以上、生命接近 100，再看双抗。</b><p>末日 套靴已有 30% 移速和 103 生命。抗性没缺口就继续穿，军卫投弹不需要涉灵的降解触发。</p></div>
+    </div>
+    <div class="gemline">
+        <div><h4>腰带 · 暂缓换</h4><a target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2/瓦尔克拉斯征服者/H4sIAAAAAAAACnVQ0WrDMAz8l3s2oV1SSv0rowTVUYvBtTNLKQ3B_z7c7CFlm1504tDdSQtESSeBXZBG9SnCQthNmS6BUcyLF9jPBTqPDAuKAwyuPijnlfADLPg5Bu-8NnWhbz9Op7Y77roWBg8KE1eHu4-w-8OuGAxeqsMAe6UgXMyPzCg8DalZW69JKfQc-M6xosziRSk6_iXbHf5QPZfzJup6Qr-ZN9CR8i3l-e0T5ByLpDw3Fw6KUopB5q9_JMIjvOLQE_a4L7W-AY1ij41gAQAA">生命 ≥ 150 · 总元素抗性 ≥ 45% ↗</a></div>
+        <div><b>高生命、双抗，再看力量或咒符栏。</b><p>嵌合 护绳已有 177 生命和 26% 冰抗。只为补一条抗性就损失大量生命时，先比较戒指和手套。</p></div>
+    </div>
+</div>
+<p class="hint">2026 年 12 月 17 日整理。装备数值取自 71 级 WeGame 配装与已购装备，单只 29 精魂取自军卫截图，算例不代表当前剩余精魂。市集筛选按国服词条设置，换装后仍需在游戏内核对。<a href="#myGear">回看 58 级实装 ↑</a>　<a href="#gear">通用装备与词条复制 ↓</a></p>
+</section>
+
 <section id="gear"><h2><i>06</i>装备怎么挑，交易怎么搜</h2>
-<p class="lead"><a href="#myGear">先看 58 级实装和替换顺序 ↑</a>　以下是通用的单人开荒试搜建议。装备图用于辨认部位。预算有限时先解决生存和主力技能的需求，别把所有条件一次填满。</p>
+<p class="lead"><a href="#myGear">先看 58 级实装和替换顺序 ↑</a>　<a href="#guardGear">瓦尔军卫升级词缀与市集链接 ↑</a>　以下是通用的单人开荒试搜建议。装备图用于辨认部位。预算有限时先解决生存和主力技能的需求，别把所有条件一次填满。</p>
 <div class="panel slim">
 <div class="tradehead"><div><h3>国服网页市集</h3>选「瓦尔克拉斯征服者」普通赛季，设定等级和预算。<br><small>腾讯市集需登录。国际服另用 <a target="_blank" rel="noopener" href="https://www.pathofexile.com/trade2">GGG 交易站 ↗</a>。</small></div><a class="cta" target="_blank" rel="noopener" href="https://poe.game.qq.com/trade2/search/poe2">打开国服市集 ↗</a></div>
 <div class="row tabs" id="shopping"></div><div id="shopPlan"></div>
