@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#10121b">
-    <meta name="description" content="《流放之路 2》1.0 中文开荒手册，含国服驱炎使的骷髅开荒、灵体和亡灵球转型，以及国际服五个升华的升级路线、技能搭配与首领打法。">
+    <meta name="description" content="《流放之路 2》1.0 中文开荒手册，含国服驱炎使的骷髅开荒、灵体、亡灵球和喷泉狱火转型，以及国际服五个升华的升级路线、技能搭配与首领打法。">
     <link rel="icon" href="data:,">
     <title>流放之路 2 · 1.0 中文开荒手册</title>
     <style>
@@ -248,8 +248,9 @@
         .route.orbs{--accent:#96e3e3}
         .orbs .route-link{min-height:260px}
         .prep .route-link::before{filter:none}
-        @media(min-width:991px){.route.orbs:not(.prep){grid-column:span 2}}
+        .route.fountain{--accent:#ffca90}
         .orbs:not(.prep) .route-link::before{background-position:center 31%;filter:hue-rotate(165deg) saturate(.58)}
+        .route.fountain.orbs .route-link::before{filter:saturate(.9);background-position:center 27%}
         .orbs .route-link::after{background:linear-gradient(90deg,#101b29f2,transparent),linear-gradient(0deg,#10121b99,transparent)}
         @media(max-width:650px){.orbs .route-link{min-height:290px}}
 </style>
@@ -258,10 +259,10 @@
     <header class="masthead wrap">
         <p class="series">流放之路 2</p>
         <h1>开荒手册</h1>
-        <p class="version">1.0 · 国服与国际服 · 2026.12.14</p>
+        <p class="version">1.0 · 国服与国际服 · 2026.12.17</p>
     </header>
 
-    <div class="filters wrap" role="group" aria-label="按职业筛选"><button type="button" data-show="全部" aria-pressed="true">全部　8</button><button type="button" data-show="战士" aria-pressed="false">战士　2</button><button type="button" data-show="女巫" aria-pressed="false">女巫　5</button><button type="button" data-show="决斗者" aria-pressed="false">决斗者　1</button></div><main class="routes wrap" aria-label="开荒攻略"><article class="route sm" data-class="战士">
+    <div class="filters wrap" role="group" aria-label="按职业筛选"><button type="button" data-show="全部" aria-pressed="true">全部　9</button><button type="button" data-show="战士" aria-pressed="false">战士　2</button><button type="button" data-show="女巫" aria-pressed="false">女巫　6</button><button type="button" data-show="决斗者" aria-pressed="false">决斗者　1</button></div><main class="routes wrap" aria-label="开荒攻略"><article class="route sm" data-class="战士">
     <a class="route-link" href="./smith-of-kitava.html" aria-labelledby="sm-title sm-read">
       <p class="build-type">盾墙爆破</p>
       <h2 id="sm-title">战士 <span>·</span> 奇塔弗匠师</h2>
@@ -354,6 +355,18 @@
     </a>
     <div class="card-bottom">
       <a class="download" href="./one-click-minions.html" download aria-label="离线下载一键亡灵球攻略">离线下载 <span aria-hidden="true">↓</span></a>
+      <span class="file-type">HTML</span>
+    </div>
+  </article>
+<article class="route inf orbs fountain" data-class="女巫">
+    <a class="route-link" href="./geyser-infernalist.html" aria-labelledby="geyser-title geyser-read">
+      <p class="build-type">国服 · 驱炎使　/　异界转型</p>
+      <h2 id="geyser-title">喷泉狱火 <span>·</span> 2.0</h2>
+      <p class="build">间歇冰泉 × 双重元素解放</p>
+      <span class="read" id="geyser-read">查装备、宝石与逐点天赋 <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="card-bottom">
+      <a class="download" href="./geyser-infernalist.html" download aria-label="离线下载喷泉狱火 2.0 攻略">离线下载 <span aria-hidden="true">↓</span></a>
       <span class="file-type">HTML</span>
     </div>
   </article></main>
